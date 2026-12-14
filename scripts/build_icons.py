@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Bangun semua ikon Aetherfall, atlas Unciv, contact sheet, dan preview.
 
-Ikon dibuat dari emoji Noto Color Emoji yang dirangkai di atas badge
-fantasy (gradien kategori + bingkai emas). Semua output deterministik:
-jalankan ulang script ini kapan saja untuk regenerasi.
+Ikon adalah siluet satu warna berlatar transparan (lihat glyphs.py), sesuai
+cara Unciv menggambar portrait: game sendiri yang menambahkan lingkaran dan
+mewarnai ikonnya. Ikon penuh warna/berlatar kotak akan tampil sebagai kotak
+hitam pada unit dan bangunan.
 
 Pemakaian:
     python3 scripts/build_icons.py
@@ -16,9 +17,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from glyphs import GLYPHS, render
+
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "Images"
-EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SERIF_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
@@ -29,10 +31,12 @@ ATLAS_ROWS = 3
 ATLAS_PAD = 4
 ATLAS_STEP = ICON_SIZE + 8
 ATLAS_W = 2048
-ATLAS_H = 512
+ATLAS_H = 1024
 
+VICTORY_REGION = "VictoryIllustrations/Kebangkitan Arkanum/Won"
+# Resource & improvement tidak diwarnai game, jadi siluetnya hitam (seperti bawaan).
+BLACK_CATEGORIES = {"ResourceIcons", "ImprovementIcons"}
 GOLD = (216, 180, 90)
-DARK = (5, 7, 15)
 
 PALETTES = {
     "TechIcons": ((22, 34, 74), (110, 168, 255)),
@@ -42,69 +46,6 @@ PALETTES = {
     "ImprovementIcons": ((21, 53, 29), (143, 224, 122)),
     "UnitPromotionIcons": ((42, 26, 68), (199, 155, 255)),
     "NationIcons": ((58, 42, 16), (255, 215, 107)),
-}
-
-# region name -> emoji
-ICONS: dict[str, str] = {
-    # Technologies
-    "TechIcons/Studi Arkanum": "📖",
-    "TechIcons/Tempa Rune": "⚒️",
-    "TechIcons/Jalinan Elemen": "🌪️",
-    "TechIcons/Perjanjian Roh": "👻",
-    "TechIcons/Ilmu Pedang": "🗡️",
-    "TechIcons/Lore Naga": "🐉",
-    "TechIcons/Sihir Tinggi": "🌟",
-    "TechIcons/Panggilan Iblis": "😈",
-    # Resources
-    "ResourceIcons/Kristal Mana": "💎",
-    "ResourceIcons/Mithril": "💠",
-    "ResourceIcons/Kayu Purba": "🪵",
-    "ResourceIcons/Bunga Bulan": "🌸",
-    # Tile improvements
-    "ImprovementIcons/Tambang Mana": "⛏️",
-    "ImprovementIcons/Tambang Mithril": "⛰️",
-    "ImprovementIcons/Leyline": "🌀",
-    "ImprovementIcons/Hutan Suci": "🌳",
-    # Buildings
-    "BuildingIcons/Perpustakaan Arkanum": "📚",
-    "BuildingIcons/Menara Penyihir": "🗼",
-    "BuildingIcons/Kuil Roh": "⛩️",
-    "BuildingIcons/Dojo": "🥋",
-    "BuildingIcons/Tambang Rune": "⚒️",
-    "BuildingIcons/Sarang Naga": "🪺",
-    "BuildingIcons/Gerbang Neraka": "🚪",
-    "BuildingIcons/Menara Agung": "🏰",
-    # Units
-    "UnitIcons/Penyihir Magang": "🧙",
-    "UnitIcons/Penyihir Tempur": "🧙‍♂️",
-    "UnitIcons/Penyihir Agung": "🧙‍♀️",
-    "UnitIcons/Pendekar Pedang": "⚔️",
-    "UnitIcons/Ranger Hutan": "🏹",
-    "UnitIcons/Penempa Rune": "🧔",
-    "UnitIcons/Ksatria Iblis": "🐎",
-    "UnitIcons/Naga Muda": "🐲",
-    "UnitIcons/Naga Purba": "🐉",
-    "UnitIcons/Pemanah Sylvaneth": "🧝",
-    "UnitIcons/Penjaga Khazad": "🛡️",
-    "UnitIcons/Prajurit Gerombolan": "🪓",
-    "UnitIcons/Legiuner Infernal": "😈",
-    "UnitIcons/Arkanis Kerajaan": "🔮",
-    # Promotions
-    "UnitPromotionIcons/Fokus Arkanum": "🎯",
-    "UnitPromotionIcons/Jalinan Elemen": "🌪️",
-    "UnitPromotionIcons/Tebasan Baja": "⚔️",
-    "UnitPromotionIcons/Langkah Bayangan": "👣",
-    "UnitPromotionIcons/Penjaga Hutan": "🌲",
-    "UnitPromotionIcons/Kulit Naga": "🐲",
-    "UnitPromotionIcons/Darah Iblis": "🩸",
-    "UnitPromotionIcons/Rune Pelindung": "🛡️",
-    "UnitPromotionIcons/Sayap Wyrm": "🪽",
-    # Nations
-    "NationIcons/Konsorsium Sylvaneth": "🧝",
-    "NationIcons/Benteng Khazadrun": "🛡️",
-    "NationIcons/Gerombolan Vashkar": "👹",
-    "NationIcons/Dominion Infernal": "😈",
-    "NationIcons/Principality Arkanum": "🔮",
 }
 
 # urutan tampil di contact sheet
@@ -123,12 +64,6 @@ def mix(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> tuple[i
     return tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))  # type: ignore[return-value]
 
 
-def dark(c, t):
-    return mix(c, DARK, t)
-
-
-def light(c, t):
-    return mix(c, (255, 250, 235), t)
 
 
 def gradient(size: int, top, bottom) -> Image.Image:
@@ -139,72 +74,41 @@ def gradient(size: int, top, bottom) -> Image.Image:
     return column.resize((size, size), Image.NEAREST)
 
 
-def rounded_mask(size: int, radius: int) -> Image.Image:
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=255)
-    return mask
-
-
-def emoji(char: str, size: int) -> Image.Image:
-    canvas = int(size * 2)
-    layer = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(layer)
-    font = ImageFont.truetype(EMOJI_FONT, 109)
-    draw.text((canvas / 2, canvas / 2), char, font=font, anchor="mm", embedded_color=True)
-    bbox = layer.getbbox()
-    if bbox:
-        layer = layer.crop(bbox)
-    width, height = layer.size
-    scale = min(size / width, size / height)
-    if scale != 1:
-        layer = layer.resize((max(1, int(width * scale)), max(1, int(height * scale))), Image.LANCZOS)
-    return layer
-
-
-def make_icon(emoji_char: str, base, accent, size: int = 200, final_size: int = ICON_SIZE) -> Image.Image:
-    icon = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-
-    shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle(
-        [9, 11, size - 9, size - 7], radius=38, fill=(0, 0, 0, 155)
-    )
-    shadow = shadow.filter(ImageFilter.GaussianBlur(5))
-    icon.alpha_composite(shadow)
-
-    background = gradient(size, light(base, 0.18), dark(base, 0.62)).convert("RGBA")
-    background.putalpha(rounded_mask(size, 36))
-    icon.alpha_composite(background)
-
-    glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([38, 38, size - 38, size - 38], fill=accent + (58,))
-    glow = glow.filter(ImageFilter.GaussianBlur(26))
-    icon.alpha_composite(glow)
-
-    ring = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(ring).ellipse([34, 34, size - 34, size - 34], outline=accent + (55,), width=2)
-    icon.alpha_composite(ring)
-
-    draw = ImageDraw.Draw(icon)
-    draw.rounded_rectangle([7, 7, size - 8, size - 8], radius=37, outline=GOLD + (235,), width=4)
-    draw.rounded_rectangle(
-        [11, 11, size - 12, size - 12], radius=34, outline=light(accent, 0.4) + (60,), width=1
-    )
-    for cx, cy in [(26, 26), (size - 27, 26), (26, size - 27), (size - 27, size - 27)]:
-        draw.regular_polygon((cx, cy, 5), 4, rotation=45, fill=accent + (220,))
-
-    glyph = emoji(emoji_char, 128)
-    icon.alpha_composite(glyph, (size // 2 - glyph.width // 2, size // 2 - glyph.height // 2 - 2))
-    return icon.resize((final_size, final_size), Image.LANCZOS)
+def icon_color(category: str) -> tuple[int, int, int]:
+    return (0, 0, 0) if category in BLACK_CATEGORIES else (255, 255, 255)
 
 
 def build_icons() -> list[str]:
-    for region, glyph in ICONS.items():
+    for region in GLYPHS:
         category, name = region.split("/", 1)
-        base, accent = PALETTES[category]
         output = IMAGES / category / f"{name}.png"
         output.parent.mkdir(parents=True, exist_ok=True)
-        make_icon(glyph, base, accent).save(output, "PNG", optimize=True)
-    return sorted(ICONS)
+        render(region, ICON_SIZE, icon_color(category)).save(output, "PNG", optimize=True)
+    return sorted(GLYPHS)
+
+
+def badge(region: str, size: int = ICON_SIZE) -> Image.Image:
+    """Tiruan tampilan in-game (lingkaran + tint), hanya untuk pratinjau."""
+    category = region.split("/", 1)[0]
+    ring, fill, ink = {
+        "NationIcons": ((255, 215, 107), (58, 42, 16), (255, 215, 107)),
+        "TechIcons": ((44, 66, 112), (255, 255, 255), (44, 66, 112)),
+        "UnitIcons": ((0, 0, 0), (255, 255, 255), (0, 0, 0)),
+        "BuildingIcons": ((0, 0, 0), (255, 255, 255), (0, 0, 0)),
+        "UnitPromotionIcons": ((255, 226, 0), (0, 12, 49), (255, 226, 0)),
+        "ResourceIcons": ((0, 0, 0), (226, 176, 92), (0, 0, 0)),
+        "ImprovementIcons": ((0, 0, 0), (170, 214, 160), (0, 0, 0)),
+    }[category]
+    big = size * 4
+    image = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.ellipse([0, 0, big - 1, big - 1], fill=ring + (255,))
+    draw.ellipse([14, 14, big - 15, big - 15], fill=fill + (255,))
+    image = image.resize((size, size), Image.LANCZOS)
+    inner = round(size * 0.68)
+    glyph = render(region, inner, ink)
+    image.alpha_composite(glyph, ((size - inner) // 2, (size - inner) // 2))
+    return image
 
 
 def build_atlas(regions: list[str]) -> None:
@@ -221,7 +125,7 @@ def build_atlas(regions: list[str]) -> None:
         col = index % ATLAS_COLS
         row = index // ATLAS_COLS
         if row >= ATLAS_ROWS:
-            raise SystemExit("Terlalu banyak ikon untuk atlas 2048x512")
+            raise SystemExit("Terlalu banyak ikon untuk atlas")
         x = ATLAS_PAD + col * ATLAS_STEP
         y = ATLAS_PAD + row * ATLAS_STEP
         category, name = region.split("/", 1)
@@ -238,7 +142,22 @@ def build_atlas(regions: list[str]) -> None:
                 "  index: -1",
             ]
         )
+    victory = Image.open(IMAGES / f"{VICTORY_REGION}.png").convert("RGBA")
+    x, y = ATLAS_PAD, ATLAS_PAD + ATLAS_ROWS * ATLAS_STEP
+    atlas.alpha_composite(victory, (x, y))
+    lines.extend(
+        [
+            VICTORY_REGION,
+            "  rotate: false",
+            f"  xy: {x}, {y}",
+            f"  size: {victory.width}, {victory.height}",
+            f"  orig: {victory.width}, {victory.height}",
+            "  offset: 0, 0",
+            "  index: -1",
+        ]
+    )
     atlas.save(ROOT / "game.png", "PNG", optimize=True)
+    (ROOT / "Atlases.json").write_text('["game"]\n', encoding="utf-8")
     (ROOT / "game.atlas").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -254,7 +173,7 @@ def build_contact_sheet() -> None:
 
     groups = []
     for category, label in CATEGORY_LABELS:
-        names = [r for r in sorted(ICONS) if r.startswith(category + "/")]
+        names = [r for r in sorted(GLYPHS) if r.startswith(category + "/")]
         rows = math.ceil(len(names) / per_row)
         groups.append((category, label, names, rows))
 
@@ -283,7 +202,7 @@ def build_contact_sheet() -> None:
             row = index // per_row
             cx = margin + col * cell_w + cell_w // 2
             cy = y + row * cell_h
-            icon = Image.open(IMAGES / region.split("/", 1)[0] / f"{region.split('/', 1)[1]}.png")
+            icon = badge(region)
             sheet.alpha_composite(icon, (cx - 50, cy + 4))
             name = region.split("/", 1)[1]
             text_box = draw.textbbox((0, 0), name, font=label_font)
@@ -416,7 +335,7 @@ def build_preview() -> None:
     label_font = ImageFont.truetype(SANS, 15)
     for index, (region, label) in enumerate(nations):
         category, name = region.split("/", 1)
-        icon = Image.open(IMAGES / category / f"{name}.png").resize((82, 82), Image.LANCZOS)
+        icon = badge(region, 82)
         x = start_x + index * 150
         image.alpha_composite(icon, (x, 500))
         box = draw.textbbox((0, 0), label, font=label_font)
@@ -461,8 +380,7 @@ def build_victory_illustration() -> None:
         )
     image.alpha_composite(ring_layer)
 
-    base, accent = PALETTES["BuildingIcons"]
-    tower = make_icon(ICONS["BuildingIcons/Menara Agung"], base, accent, size=440, final_size=340)
+    tower = render("BuildingIcons/Menara Agung", 340, (240, 213, 148))
     image.alpha_composite(tower, ((size - tower.width) // 2, (size - tower.height) // 2))
 
     output = IMAGES / "VictoryIllustrations" / "Kebangkitan Arkanum" / "Won.png"
@@ -474,10 +392,10 @@ def main() -> None:
     IMAGES.mkdir(exist_ok=True)
     (ROOT / "screenshots").mkdir(exist_ok=True)
     regions = build_icons()
+    build_victory_illustration()
     build_atlas(regions)
     build_contact_sheet()
     build_preview()
-    build_victory_illustration()
     print(f"OK: {len(regions)} ikon, atlas, contact sheet, preview, dan ilustrasi kemenangan dibuat.")
 
 
