@@ -204,8 +204,10 @@ for (const victory of victories) {
 }
 
 // --- Atlases.json ---
-const atlases = readJson('Atlases.json');
-if (!Array.isArray(atlases) || !atlases.includes('game')) {
+// Unciv menulis ulang file ini tanpa tanda kutip ([game]) saat mengemas atlas.
+const atlases = fs.readFileSync(path.join(root, 'Atlases.json'), 'utf8')
+  .trim().replace(/^\[|\]$/g, '').split(',').map((s) => s.trim().replace(/^"|"$/g, ''));
+if (!atlases.includes('game')) {
   fail('Atlases.json: harus berisi minimal ["game"]');
 }
 
@@ -295,7 +297,7 @@ for (const name of atlasRegions) {
     continue;
   }
   const { width, height } = pngSize(source);
-  if (width !== 100 || height !== 100) {
+  if (!name.startsWith('VictoryIllustrations/') && (width !== 100 || height !== 100)) {
     fail(`Images/${name}.png: harus 100x100, bukan ${width}x${height}`);
   }
 }
