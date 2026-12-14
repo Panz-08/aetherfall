@@ -1,0 +1,138 @@
+[
+  {
+    "name": "Fokus Arkanum",
+    "unitTypes": [
+      "Archery"
+    ],
+    "uniques": [
+      "[+20]% Strength <vs cities>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Penyihir belajar memusatkan mantra ke satu titik lemah, bukan menyebarkannya ke seluruh medan perang."
+      }
+    ]
+  },
+  {
+    "name": "Jalinan Elemen",
+    "unitTypes": [
+      "Archery"
+    ],
+    "prerequisites": [
+      "Fokus Arkanum"
+    ],
+    "uniques": [
+      "[+1] Range",
+      "[+15]% Strength <when attacking>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Api memberi keberanian, angin memberi jangkauan, dan air memberi ketenangan untuk membaca medan. Penyihir yang menguasai ketiganya menyerang dari tempat yang tidak terlihat."
+      }
+    ]
+  },
+  {
+    "name": "Tebasan Baja",
+    "unitTypes": [
+      "Sword"
+    ],
+    "uniques": [
+      "[+25]% Strength <when attacking>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Satu tarikan napas, satu tebasan. Pendekar yang menguasai teknik ini tidak membuang tenaga untuk gerakan kedua."
+      }
+    ]
+  },
+  {
+    "name": "Langkah Bayangan",
+    "unitTypes": [
+      "Sword",
+      "Scout"
+    ],
+    "uniques": [
+      "[+1] Movement"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Langkah pendek, ringan, dan tidak pernah meninggalkan suara. Medan berbatu atau berumput sama saja bagi kaki yang sudah terbiasa."
+      }
+    ]
+  },
+  {
+    "name": "Penjaga Hutan",
+    "unitTypes": [
+      "Archery"
+    ],
+    "uniques": [
+      "Double movement in [Forest]",
+      "[+25]% Strength <when fighting in [Forest] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pemanah Sylvaneth membaca hutan seperti peta. Setiap akar adalah pijakan, setiap cabang adalah tempat bersembunyi."
+      }
+    ]
+  },
+  {
+    "name": "Kulit Naga",
+    "unitTypes": [
+      "Sword",
+      "Mounted"
+    ],
+    "uniques": [
+      "[+25]% Strength <when defending>",
+      "[+15] HP when healing"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Sisik naga yang dipasang di balik baju besi. Ringan, hangat, dan membuat pemakainya sulit dilukai oleh serangan biasa."
+      }
+    ]
+  },
+  {
+    "name": "Darah Iblis",
+    "unitTypes": [
+      "Sword",
+      "Mounted"
+    ],
+    "uniques": [
+      "Heals [25] damage if it kills a unit"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Perjanjian lama mengalir di darah mereka. Setiap musuh yang jatuh memberi tenaga baru, meski harganya tidak selalu terlihat."
+      }
+    ]
+  },
+  {
+    "name": "Rune Pelindung",
+    "unitTypes": [
+      "Sword"
+    ],
+    "uniques": [
+      "All adjacent units heal [+5] HP when healing"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Rune kecil di tameng memancarkan kehangatan. Unit di sekitarnya beristirahat lebih cepat dan bangun dengan pikiran yang lebih jernih."
+      }
+    ]
+  },
+  {
+    "name": "Sayap Wyrm",
+    "unitTypes": [
+      "Mounted"
+    ],
+    "uniques": [
+      "[+1] Movement",
+      "Can see over obstacles"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Sayap tipis di antara tulang belikat. Belum cukup untuk terbang jauh, tetapi cukup untuk melompati lembah dan melihat musuh sebelum musuh melihat kita."
+      }
+    ]
+  }
+]

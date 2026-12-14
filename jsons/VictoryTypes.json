@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Kebangkitan Arkanum",
+    "victoryScreenHeader": "Selesaikan Menara Agung untuk membawa dunia ke Zaman Arkanum!",
+    "milestones": [
+      "Build [Menara Agung]"
+    ],
+    "victoryString": "Menara Agung berdiri, dan dunia mendengar sesuatu yang selama ini hanya ada dalam mimpi. Kau tidak menaklukkan bangsa-bangsa dengan pedang, tetapi dengan gagasan bahwa sihir bisa menjadi jembatan, bukan tembok. Para penyihir akan mengutip namamu, para raja akan iri, dan anak-anak akan belajar membaca bintang karena kau menunjukkan bahwa langit bisa dijangkau.",
+    "defeatString": "Kau telah dikalahkan. Kota-kotamu mungkin runtuh, tetapi pengetahuan yang kau kumpulkan tidak hilang begitu saja. Suatu hari, seseorang akan menemukan catatanmu dan melanjutkan pekerjaan yang belum selesai.",
+    "civilopediaText": [
+      {
+        "text": "Kemenangan khusus Aetherfall. Bangun keajaiban Menara Agung untuk menyatukan semua jalur sihir dan mengakhiri perang dengan sebuah pernyataan yang tidak bisa diabaikan."
+      }
+    ]
+  }
+]

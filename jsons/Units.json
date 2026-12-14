@@ -1,0 +1,334 @@
+[
+  {
+    "name": "Penyihir Magang",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 5,
+    "rangedStrength": 8,
+    "range": 2,
+    "cost": 60,
+    "requiredTech": "Studi Arkanum",
+    "upgradesTo": "Penyihir Tempur",
+    "promotions": [
+      "Fokus Arkanum"
+    ],
+    "uniques": [
+      "May heal outside of friendly territory"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Murid yang baru bisa menyalakan lilin tanpa membakar alisnya sendiri. Berguna di medan perang, tetapi masih perlu diawasi."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Tempur",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 12,
+    "rangedStrength": 18,
+    "range": 2,
+    "cost": 140,
+    "requiredTech": "Jalinan Elemen",
+    "requiredResource": "Kristal Mana",
+    "upgradesTo": "Penyihir Agung",
+    "promotions": [
+      "Fokus Arkanum",
+      "Jalinan Elemen"
+    ],
+    "uniques": [
+      "May heal outside of friendly territory"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Penyihir yang sudah lulus ujian lapangan. Mereka tahu kapan harus melempar bola api, kapan harus menahan diri, dan kapan harus berlari."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Agung",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 20,
+    "rangedStrength": 32,
+    "range": 3,
+    "cost": 300,
+    "requiredTech": "Sihir Tinggi",
+    "requiredResource": "Kristal Mana",
+    "promotions": [
+      "Fokus Arkanum",
+      "Jalinan Elemen"
+    ],
+    "uniques": [
+      "Can move after attacking",
+      "No damage penalty for wounded units"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Sedikit penyihir yang sampai ke tingkat ini, dan lebih sedikit lagi yang tetap waras. Mereka tidak lagi membaca mantra; mereka berbicara langsung dengan hukum alam."
+      }
+    ]
+  },
+  {
+    "name": "Pendekar Pedang",
+    "unitType": "Sword",
+    "movement": 3,
+    "strength": 24,
+    "cost": 160,
+    "requiredTech": "Ilmu Pedang",
+    "promotions": [
+      "Tebasan Baja",
+      "Langkah Bayangan"
+    ],
+    "uniques": [
+      "Can move after attacking",
+      "Heals [20] damage if it kills a unit"
+    ],
+    "attackSound": "metalhit",
+    "civilopediaText": [
+      {
+        "text": "Pendekar yang menghabiskan bertahun-tahun mengasah satu gerakan. Di medan perang, satu gerakan itu sering cukup."
+      }
+    ]
+  },
+  {
+    "name": "Ranger Hutan",
+    "unitType": "Archery",
+    "movement": 3,
+    "strength": 12,
+    "rangedStrength": 17,
+    "range": 2,
+    "cost": 130,
+    "requiredTech": "Perjanjian Roh",
+    "promotions": [
+      "Penjaga Hutan"
+    ],
+    "uniques": [
+      "May heal outside of friendly territory",
+      "[+1] Sight"
+    ],
+    "attackSound": "arrow",
+    "civilopediaText": [
+      {
+        "text": "Penjaga perbatasan hutan yang lebih sering berbicara dengan burung daripada dengan manusia. Mereka menembak sekali, lalu menghilang sebelum panah kedua dibutuhkan."
+      }
+    ]
+  },
+  {
+    "name": "Penempa Rune",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 16,
+    "cost": 120,
+    "requiredTech": "Tempa Rune",
+    "promotions": [
+      "Rune Pelindung"
+    ],
+    "uniques": [
+      "[+15]% Strength bonus for [Military] units within [1] tiles",
+      "All adjacent units heal [+5] HP when healing"
+    ],
+    "attackSound": "metalhit",
+    "civilopediaText": [
+      {
+        "text": "Bukan prajurit biasa. Ia membawa palu, kapur rune, dan tameng kecil; unit di sekitarnya bertarung lebih lama karena percaya bahwa perlindungan itu nyata."
+      }
+    ]
+  },
+  {
+    "name": "Ksatria Iblis",
+    "unitType": "Mounted",
+    "movement": 3,
+    "strength": 30,
+    "cost": 240,
+    "requiredTech": "Panggilan Iblis",
+    "requiredResource": "Mithril",
+    "promotions": [
+      "Darah Iblis",
+      "Kulit Naga"
+    ],
+    "uniques": [
+      "Heals [25] damage if it kills a unit",
+      "[+15]% Strength <when attacking>"
+    ],
+    "attackSound": "horse",
+    "civilopediaText": [
+      {
+        "text": "Ksatria yang menandatangani kontrak dengan sesuatu yang tidak punya wajah. Baju besinya dingin, tetapi luka di tubuhnya menutup terlalu cepat."
+      }
+    ]
+  },
+  {
+    "name": "Naga Muda",
+    "unitType": "Mounted",
+    "movement": 4,
+    "strength": 38,
+    "cost": 400,
+    "requiredTech": "Lore Naga",
+    "requiredResource": "Kristal Mana",
+    "promotions": [
+      "Sayap Wyrm"
+    ],
+    "uniques": [
+      "Can move after attacking",
+      "[+33]% Strength <vs cities>",
+      "Limited to [2] per Civilization",
+      "Cannot be purchased"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Naga yang baru meninggalkan sarang. Masih muda menurut ukuran naga, tetapi sudah cukup besar untuk membuat satu batalion berubah pikiran."
+      }
+    ]
+  },
+  {
+    "name": "Naga Purba",
+    "unitType": "Mounted",
+    "movement": 4,
+    "strength": 55,
+    "cost": 600,
+    "requiredTech": "Sihir Tinggi",
+    "requiredResource": "Kristal Mana",
+    "promotions": [
+      "Sayap Wyrm",
+      "Kulit Naga"
+    ],
+    "uniques": [
+      "Can move after attacking",
+      "[+50]% Strength <vs cities>",
+      "Limited to [1] per Civilization",
+      "Cannot be purchased",
+      "No damage penalty for wounded units"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Naga yang sudah melihat kerajaan berdiri dan runtuh. Ia tidak marah, tidak tergesa-gesa, dan tidak perlu mengejar musuh. Musuh datang sendiri."
+      }
+    ]
+  },
+  {
+    "name": "Pemanah Sylvaneth",
+    "unitType": "Archery",
+    "movement": 3,
+    "strength": 6,
+    "rangedStrength": 10,
+    "range": 2,
+    "cost": 45,
+    "requiredTech": "Archery",
+    "uniqueTo": "Konsorsium Sylvaneth",
+    "replaces": "Archer",
+    "promotions": [
+      "Penjaga Hutan"
+    ],
+    "uniques": [
+      "[+15]% Strength <when fighting in [Forest] tiles>"
+    ],
+    "attackSound": "arrow",
+    "civilopediaText": [
+      {
+        "text": "Pemanah Sylvaneth tidak memakai seragam. Mereka memakai warna daun musim ini dan menghilang di antara batang pohon yang sudah mereka kenal sejak kecil."
+      }
+    ]
+  },
+  {
+    "name": "Penjaga Khazad",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 16,
+    "cost": 65,
+    "requiredTech": "Bronze Working",
+    "uniqueTo": "Benteng Khazadrun",
+    "replaces": "Spearman",
+    "promotions": [
+      "Rune Pelindung"
+    ],
+    "uniques": [
+      "[+50]% Strength <vs [Mounted] units>",
+      "[+25]% Strength <when defending>"
+    ],
+    "attackSound": "metalhit",
+    "civilopediaText": [
+      {
+        "text": "Penjaga gerbang bawah tanah dengan tameng sebesar pintu. Mereka tidak suka mundur, karena di belakang mereka ada kota yang tidak punya jalan keluar lain."
+      }
+    ]
+  },
+  {
+    "name": "Prajurit Gerombolan",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 19,
+    "cost": 80,
+    "requiredTech": "Iron Working",
+    "uniqueTo": "Gerombolan Vashkar",
+    "replaces": "Swordsman",
+    "promotions": [
+      "Tebasan Baja"
+    ],
+    "uniques": [
+      "[+25]% Strength <when attacking>",
+      "Earn [50]% of killed [Military] unit's [Strength] as [Culture]"
+    ],
+    "attackSound": "metalhit",
+    "civilopediaText": [
+      {
+        "text": "Prajurit yang tidak mengenal formasi rapi, tetapi tahu persis kapan harus menerjang. Setiap pertempuran adalah pesta, dan setiap kemenangan adalah cerita untuk dibawa pulang."
+      }
+    ]
+  },
+  {
+    "name": "Legiuner Infernal",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 28,
+    "cost": 160,
+    "requiredTech": "Steel",
+    "uniqueTo": "Dominion Infernal",
+    "replaces": "Longswordsman",
+    "promotions": [
+      "Darah Iblis"
+    ],
+    "uniques": [
+      "Heals [25] damage if it kills a unit",
+      "[+20]% Strength <vs cities>"
+    ],
+    "attackSound": "metalhit",
+    "civilopediaText": [
+      {
+        "text": "Legiuner yang tidak perlu tidur, tidak perlu makan, dan hanya perlu alasan. Dominion memberi mereka alasan itu dalam bentuk kontrak yang ditulis di kulit."
+      }
+    ]
+  },
+  {
+    "name": "Arkanis Kerajaan",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 16,
+    "rangedStrength": 24,
+    "range": 2,
+    "cost": 150,
+    "requiredTech": "Jalinan Elemen",
+    "requiredResource": "Kristal Mana",
+    "uniqueTo": "Principality Arkanum",
+    "replaces": "Penyihir Tempur",
+    "promotions": [
+      "Fokus Arkanum",
+      "Jalinan Elemen"
+    ],
+    "uniques": [
+      "[+1] Sight",
+      "May heal outside of friendly territory"
+    ],
+    "attackSound": "fire",
+    "civilopediaText": [
+      {
+        "text": "Penyihir istana yang mendapat gelar bukan karena darah, tetapi karena ujian. Mantra mereka rapi, disiplin, dan sering kali lebih menakutkan daripada sihir liar."
+      }
+    ]
+  }
+]

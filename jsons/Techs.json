@@ -1,0 +1,174 @@
+[
+  {
+    "columnNumber": 3,
+    "era": "Classical era",
+    "techCost": 105,
+    "buildingCost": 100,
+    "wonderCost": 250,
+    "techs": [
+      {
+        "name": "Studi Arkanum",
+        "row": 14,
+        "cost": 105,
+        "prerequisites": [
+          "Writing"
+        ],
+        "quote": "'Sihir bukan keajaiban. Ia adalah bahasa kedua alam, dan setiap murid harus belajar mengejanya dengan benar.' - Archmage Aldraste",
+        "civilopediaText": [
+          {
+            "text": "Membuka jalan pertama menuju sihir terstruktur. Teknologi ini memperlihatkan Kristal Mana, mengizinkan Perpustakaan Arkanum, dan melatih Penyihir Magang."
+          }
+        ]
+      },
+      {
+        "name": "Tempa Rune",
+        "row": 16,
+        "cost": 105,
+        "prerequisites": [
+          "Bronze Working"
+        ],
+        "quote": "'Batu tidak berbicara. Tapi bila kau menempa rune dengan sabar, batu akan bernyanyi.' - Thorgrim Runebrand",
+        "civilopediaText": [
+          {
+            "text": "Menggabungkan metalurgi dengan ukiran rune. Memperlihatkan Mithril, membuka Tambang Rune, Penempa Rune, dan Tambang Mithril."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "columnNumber": 4,
+    "era": "Medieval era",
+    "techCost": 275,
+    "buildingCost": 120,
+    "wonderCost": 300,
+    "techs": [
+      {
+        "name": "Perjanjian Roh",
+        "row": 13,
+        "cost": 275,
+        "prerequisites": [
+          "Philosophy",
+          "Studi Arkanum"
+        ],
+        "quote": "'Roh tidak butuh tubuh untuk berjalan. Ia hanya butuh alasan untuk percaya bahwa dunia masih layak dijaga.' - Penjaga Kuil Roh",
+        "civilopediaText": [
+          {
+            "text": "Membuka hubungan damai dengan roh hutan dan leluhur. Mengizinkan Kuil Roh, Hutan Suci, dan unit Ranger Hutan."
+          }
+        ]
+      },
+      {
+        "name": "Ilmu Pedang",
+        "row": 16,
+        "cost": 275,
+        "prerequisites": [
+          "Horseback Riding",
+          "Iron Working"
+        ],
+        "quote": "'Pedang yang paling tajam adalah pedang yang tahu kapan tidak perlu ditarik.' - Pendekar Agung Vaelor",
+        "civilopediaText": [
+          {
+            "text": "Filsafat tempur yang menyatukan disiplin, pernapasan, dan ketepatan. Mengizinkan Dojo dan unit Pendekar Pedang."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "columnNumber": 5,
+    "era": "Medieval era",
+    "techCost": 485,
+    "buildingCost": 160,
+    "wonderCost": 400,
+    "techs": [
+      {
+        "name": "Jalinan Elemen",
+        "row": 13,
+        "cost": 485,
+        "prerequisites": [
+          "Mathematics",
+          "Studi Arkanum"
+        ],
+        "quote": "'Api, air, angin, dan tanah tidak pernah setuju. Tugas penyihir adalah membuat mereka berdebat tanpa membakar ruangan.' - Archmage Aldraste",
+        "civilopediaText": [
+          {
+            "text": "Puncak sihir elemental. Membuka Menara Penyihir, Leyline, Penyihir Tempur, dan promosi Jalinan Elemen."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "columnNumber": 6,
+    "era": "Renaissance era",
+    "techCost": 780,
+    "buildingCost": 200,
+    "wonderCost": 500,
+    "techs": [
+      {
+        "name": "Lore Naga",
+        "row": 13,
+        "cost": 780,
+        "prerequisites": [
+          "Compass",
+          "Jalinan Elemen"
+        ],
+        "quote": "'Naga tidak menimbun emas karena serakah. Mereka menimbun kenangan, dan emas hanyalah cara termudah untuk mengingatnya.' - Penjaga Sarang",
+        "civilopediaText": [
+          {
+            "text": "Mengungkap bahasa dan kebiasaan naga purba. Membuka Sarang Naga dan unit Naga Muda."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "columnNumber": 7,
+    "era": "Renaissance era",
+    "techCost": 1150,
+    "buildingCost": 250,
+    "wonderCost": 625,
+    "techs": [
+      {
+        "name": "Sihir Tinggi",
+        "row": 13,
+        "cost": 1150,
+        "prerequisites": [
+          "Acoustics",
+          "Lore Naga"
+        ],
+        "quote": "'Sihir tingkat tinggi bukan tentang mantra yang lebih panjang. Ia tentang keberanian untuk memahami jawaban yang tidak kau sukai.' - Archmage Aldraste",
+        "civilopediaText": [
+          {
+            "text": "Membuka Penyihir Agung, Naga Purba, dan keajaiban Menara Agung yang menjadi kunci kemenangan Kebangkitan Arkanum."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "columnNumber": 8,
+    "era": "Renaissance era",
+    "techCost": 1600,
+    "buildingCost": 300,
+    "wonderCost": 750,
+    "techs": [
+      {
+        "name": "Panggilan Iblis",
+        "row": 13,
+        "cost": 1600,
+        "prerequisites": [
+          "Banking",
+          "Perjanjian Roh"
+        ],
+        "quote": "'Setiap kontrak punya dua tanda tangan. Yang pertama milikmu. Yang kedua sudah ada di sana sebelum kau lahir.' - Malzareth Vex",
+        "civilopediaText": [
+          {
+            "text": "Ilmu berbahaya tentang perjanjian, nama sejati, dan pintu yang seharusnya tetap tertutup. Membuka Gerbang Neraka dan unit Ksatria Iblis."
+          }
+        ]
+      }
+    ]
+  }
+]

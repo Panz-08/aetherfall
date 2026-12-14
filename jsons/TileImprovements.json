@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Tambang Mana",
+    "techRequired": "Studi Arkanum",
+    "turnsToBuild": 6,
+    "science": 1,
+    "gold": 1,
+    "uniques": [
+      "Can only be built to improve a resource",
+      "Does not need removal of [Forest]",
+      "Does not need removal of [Jungle]",
+      "Pillaging this improvement yields approximately [+20 Gold]"
+    ],
+    "shortcutKey": "M",
+    "civilopediaText": [
+      {
+        "text": "Tambang dangkal yang dipahat mengikuti urat kristal. Tidak merusak hutan di sekitarnya karena para penyihir percaya kristal tumbuh lebih cepat di bawah akar tua."
+      }
+    ]
+  },
+  {
+    "name": "Tambang Mithril",
+    "techRequired": "Tempa Rune",
+    "turnsToBuild": 7,
+    "production": 2,
+    "uniques": [
+      "Can only be built to improve a resource",
+      "Pillaging this improvement yields approximately [+25 Gold]"
+    ],
+    "shortcutKey": "M",
+    "civilopediaText": [
+      {
+        "text": "Terowongan sempit berlapis rune penguat. Hanya para penempa Khazadrun yang berani menggali terlalu dalam, karena mithril sering ditemukan bersama bijih yang tidak suka diganggu."
+      }
+    ]
+  },
+  {
+    "name": "Leyline",
+    "terrainsCanBeBuiltOn": [
+      "Land"
+    ],
+    "techRequired": "Jalinan Elemen",
+    "turnsToBuild": 8,
+    "science": 2,
+    "faith": 1,
+    "uniques": [
+      "[+1 Science] <after discovering [Sihir Tinggi]>",
+      "Pillaging this improvement yields approximately [+20 Gold]"
+    ],
+    "shortcutKey": "L",
+    "civilopediaText": [
+      {
+        "text": "Jalur energi yang ditandai dengan batu rune. Kota yang bekerja di atasnya belajar membaca arus sihir yang mengalir di bawah dunia."
+      }
+    ]
+  },
+  {
+    "name": "Hutan Suci",
+    "terrainsCanBeBuiltOn": [
+      "Forest",
+      "Jungle"
+    ],
+    "techRequired": "Perjanjian Roh",
+    "turnsToBuild": 6,
+    "faith": 2,
+    "culture": 1,
+    "uniques": [
+      "Gives a defensive bonus of [25]%",
+      "Pillaging this improvement yields approximately [+15 Gold]"
+    ],
+    "shortcutKey": "H",
+    "civilopediaText": [
+      {
+        "text": "Rimbun kecil yang dijaga oleh penjaga roh. Penduduk datang untuk berdoa, berdamai dengan masa lalu, dan meminta izin sebelum menebang pohon."
+      }
+    ]
+  }
+]

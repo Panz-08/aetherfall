@@ -1,0 +1,115 @@
+[
+  {
+    "name": "Kristal Mana",
+    "resourceType": "Strategic",
+    "revealedBy": "Studi Arkanum",
+    "terrainsCanBeFoundOn": [
+      "Forest",
+      "Jungle",
+      "Hill"
+    ],
+    "production": 1,
+    "improvement": "Tambang Mana",
+    "improvementStats": {
+      "science": 1
+    },
+    "majorDepositAmount": {
+      "sparse": 2,
+      "default": 3,
+      "abundant": 5
+    },
+    "minorDepositAmount": {
+      "sparse": 1,
+      "default": 1,
+      "abundant": 2
+    },
+    "uniques": [
+      "Generated with weight [30] <in [Forest] tiles>",
+      "Generated with weight [25] <in [Jungle] tiles>",
+      "Generated with weight [22] <in [Hill] tiles>",
+      "Generated near City States with weight [10]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Kristal yang menyimpan sisa-sisa mantra purba. Diperlukan untuk melatih penyihir tempur, naga, dan sebagian besar keajaiban militer."
+      }
+    ]
+  },
+  {
+    "name": "Mithril",
+    "resourceType": "Strategic",
+    "revealedBy": "Tempa Rune",
+    "terrainsCanBeFoundOn": [
+      "Hill"
+    ],
+    "production": 2,
+    "improvement": "Tambang Mithril",
+    "improvementStats": {
+      "production": 1
+    },
+    "majorDepositAmount": {
+      "sparse": 2,
+      "default": 4,
+      "abundant": 6
+    },
+    "minorDepositAmount": {
+      "sparse": 1,
+      "default": 1,
+      "abundant": 2
+    },
+    "uniques": [
+      "Generated with weight [34] <in [Hill] tiles>",
+      "Minor deposits generated with weight [18] <in [Hill] tiles> <in tiles without [Forest]> <in tiles without [Jungle]>",
+      "Guaranteed with Strategic Balance resource option"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Logam ringan berwarna keperakan yang hanya dapat ditempa oleh ahli rune. Menjadi bahan baku Penempa Rune, Tambang Rune, dan Ksatria Iblis."
+      }
+    ]
+  },
+  {
+    "name": "Kayu Purba",
+    "resourceType": "Bonus",
+    "terrainsCanBeFoundOn": [
+      "Forest"
+    ],
+    "production": 1,
+    "improvement": "Lumber mill",
+    "improvementStats": {
+      "production": 1
+    },
+    "uniques": [
+      "Generated with weight [26] <in [Forest] tiles>",
+      "Generated on every [22] tiles <in [Forest] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Kayu dari pohon yang sudah berusia ribuan tahun. Padat, hangat, dan dipercaya menyimpan ingatan hutan."
+      }
+    ]
+  },
+  {
+    "name": "Bunga Bulan",
+    "resourceType": "Luxury",
+    "terrainsCanBeFoundOn": [
+      "Grassland",
+      "Forest"
+    ],
+    "gold": 2,
+    "improvement": "Plantation",
+    "improvementStats": {
+      "gold": 1
+    },
+    "uniques": [
+      "Generated with weight [22] <in [Grassland] tiles>",
+      "Generated with weight [12] <in [Forest] tiles>",
+      "Generated near City States with weight [10]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bunga pucat yang hanya mekar di bawah cahaya bulan. Nektarnya dipakai untuk tinta mantra, parfum istana, dan ramuan penenang."
+      }
+    ]
+  }
+]

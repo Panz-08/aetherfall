@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Perpustakaan Arkanum",
+    "cost": 100,
+    "maintenance": 1,
+    "science": 2,
+    "culture": 1,
+    "specialistSlots": {
+      "Scientist": 1
+    },
+    "percentStatBonus": {
+      "science": 10
+    },
+    "requiredTech": "Studi Arkanum",
+    "uniques": [
+      "[+1 Science] from [Kristal Mana] tiles [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bukan sekadar rak buku. Di sini murid belajar menyalin mantra, menghafal nama bintang, dan berdebat sampai larut malam tentang apakah roh bisa lelah."
+      }
+    ]
+  },
+  {
+    "name": "Menara Penyihir",
+    "cost": 200,
+    "maintenance": 2,
+    "science": 3,
+    "faith": 2,
+    "requiredBuilding": "Perpustakaan Arkanum",
+    "percentStatBonus": {
+      "science": 25
+    },
+    "greatPersonPoints": {
+      "Great Scientist": 1
+    },
+    "requiredTech": "Jalinan Elemen",
+    "uniques": [
+      "New [Archery] units start with [15] XP [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Menara tinggi dengan jendela menghadap empat arah. Setiap lantai menyimpan satu jenis sihir, dan lantai paling atas hanya dibuka ketika seseorang benar-benar siap."
+      }
+    ]
+  },
+  {
+    "name": "Kuil Roh",
+    "cost": 120,
+    "maintenance": 1,
+    "faith": 2,
+    "happiness": 1,
+    "percentStatBonus": {
+      "faith": 15
+    },
+    "requiredTech": "Perjanjian Roh",
+    "uniques": [
+      "Destroyed when the city is captured"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Aula terbuka beratap jerami yang selalu berbau tanah setelah hujan. Penduduk datang bukan untuk meminta kekayaan, tetapi untuk meminta didengar."
+      }
+    ]
+  },
+  {
+    "name": "Dojo",
+    "cost": 140,
+    "maintenance": 1,
+    "culture": 2,
+    "production": 1,
+    "requiredTech": "Ilmu Pedang",
+    "uniques": [
+      "New [Melee] units start with [15] XP [in this city]",
+      "[+15]% Production when constructing [Melee] units [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Lantai kayu yang sudah hafal setiap langkah murid. Di Dojo, pedang dilatih bersama kesabaran, dan kesabaran sering kali lebih sulit diasah."
+      }
+    ]
+  },
+  {
+    "name": "Tambang Rune",
+    "cost": 170,
+    "maintenance": 2,
+    "production": 3,
+    "requiredResource": "Mithril",
+    "requiredTech": "Tempa Rune",
+    "uniques": [
+      "[+15]% Production when constructing [Melee] units [in this city]",
+      "[+1 Production] from [Hill] tiles [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Tungku besar yang tidak pernah sepenuhnya dingin. Penempa menempa logam, mengukir rune, lalu membiarkan karyanya beristirahat selama tiga malam sebelum dipakai."
+      }
+    ]
+  },
+  {
+    "name": "Sarang Naga",
+    "cost": 280,
+    "maintenance": 3,
+    "production": 3,
+    "culture": 2,
+    "requiredTech": "Lore Naga",
+    "uniques": [
+      "New [Mounted] units start with [20] XP [in this city]",
+      "[+15]% Production when constructing [Mounted] units [in this city]",
+      "Limited to [3] per Civilization"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Puncak batu yang dipenuhi cakar dan sisik tua. Bukan kandang, melainkan tempat naga memilih sendiri penunggangnya. Kota yang membangun Sarang Naga harus siap menerima tamu yang tidak sopan."
+      }
+    ]
+  },
+  {
+    "name": "Gerbang Neraka",
+    "cost": 320,
+    "maintenance": 3,
+    "production": 4,
+    "science": 2,
+    "isNationalWonder": true,
+    "requiredTech": "Panggilan Iblis",
+    "uniques": [
+      "New [Melee] units start with [20] XP [in this city]",
+      "Free [Great General] appears",
+      "Cost increases by [30] per owned city"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Lengkungan batu hitam yang tidak pernah terkena sinar matahari. Di depannya, setiap kontrak dibaca dua kali dan setiap nama ditulis dengan hati-hati."
+      }
+    ]
+  },
+  {
+    "name": "Menara Agung",
+    "cost": 600,
+    "isWonder": true,
+    "science": 5,
+    "culture": 3,
+    "faith": 3,
+    "percentStatBonus": {
+      "science": 25
+    },
+    "greatPersonPoints": {
+      "Great Scientist": 2
+    },
+    "requiredTech": "Sihir Tinggi",
+    "uniques": [
+      "Free [Great Scientist] appears",
+      "Triggers a global alert upon completion"
+    ],
+    "quote": "'Ketika menara ini selesai, langit akan punya alasan untuk melihat ke bawah.' - Archmage Aldraste",
+    "civilopediaText": [
+      {
+        "text": "Keajaiban Zaman Arkanum. Menara ini menyatukan semua jalur sihir ke satu titik, dan siapa pun yang menyelesaikannya akan menulis ulang batas antara dunia fana dan dunia ide."
+      }
+    ]
+  }
+]
