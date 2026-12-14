@@ -1,6 +1,6 @@
 # Aetherfall — Zaman Arkanum
 
-[![CI](https://github.com/Panz-08/unciv-aetherfall/actions/workflows/ci.yml/badge.svg)](https://github.com/Panz-08/unciv-aetherfall/actions/workflows/ci.yml)
+[![CI](https://github.com/Panz-08/aetherfall/actions/workflows/ci.yml/badge.svg)](https://github.com/Panz-08/aetherfall/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![Aetherfall — Zaman Arkanum](preview.png)
@@ -21,7 +21,7 @@ Mod fantasy untuk **Unciv**: sihir, naga, elf, kurcaci, orc, iblis, dan lima per
 
 ## Galeri ikon
 
-Semua ikon dibuat khusus untuk mod ini: emoji Noto Color Emoji di atas badge fantasy dengan bingkai emas, lalu dikemas ke dalam atlas Unciv.
+Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan yang digambar oleh `scripts/glyphs.py`, lalu dikemas ke dalam atlas Unciv. Lingkaran dan warna ditambahkan oleh game.
 
 ![Ikon Aetherfall](screenshots/icons.png)
 
@@ -152,7 +152,7 @@ Peningkatan tile baru:
 | Promosi | Untuk | Efek |
 |---|---|---|
 | Fokus Arkanum | Archery | +20% kekuatan vs kota |
-| Jalinan Elemen | Archery | +1 range, +15% saat menyerang |
+| Jalinan Elemen | Archery | +1 range, +15% saat menyerang (perlu teknologi Jalinan Elemen) |
 | Tebasan Baja | Sword | +25% saat menyerang |
 | Langkah Bayangan | Sword, Scout | +1 movement |
 | Penjaga Hutan | Archery | Gerak ganda di hutan, +25% di hutan |
@@ -177,7 +177,7 @@ Kemenangan ini berdampingan dengan tipe kemenangan bawaan. Kalau kamu ingin perm
 
 1. Klik **Code** → **Download ZIP** di halaman repo.
 2. Ekstrak ZIP-nya.
-3. Ganti nama folder hasil ekstrak (`unciv-aetherfall-main`) menjadi **`Aetherfall`**.
+3. Ganti nama folder hasil ekstrak (`aetherfall-main`) menjadi **`Aetherfall`**.
 4. Pindahkan folder itu ke folder `mods` Unciv.
 
 Lokasi folder `mods` biasanya:
@@ -202,7 +202,7 @@ mods/
 
 > `game.atlas` dan `game.png` **wajib ada di root folder mod**, sejajar dengan `jsons` dan `Images`. Kalau dua file ini masuk ke dalam `Images/`, ikon mod tidak akan muncul.
 
-> Nama folder menentukan nama mod di daftar Unciv. Karena itu folder ini sebaiknya diberi nama **`Aetherfall`**, bukan `unciv-aetherfall-main`.
+> Nama folder menentukan nama mod di daftar Unciv. Karena itu folder ini sebaiknya diberi nama **`Aetherfall`**, bukan `aetherfall-main`.
 
 > Kalau hasil ekstrak menghasilkan folder bertingkat, pindahkan folder `Aetherfall` langsung ke `mods`.
 
@@ -210,7 +210,7 @@ mods/
 
 ```bash
 cd path/ke/mods
-git clone https://github.com/Panz-08/unciv-aetherfall.git Aetherfall
+git clone https://github.com/Panz-08/aetherfall.git Aetherfall
 ```
 
 Untuk update:
@@ -250,7 +250,7 @@ Kalau terjadi konflik nama dengan mod lain, ubah nama objek di salah satu mod at
 
 - Python 3.10+ dengan Pillow
 - Node.js 20+
-- Font `Noto Color Emoji` dan `DejaVu` (biasanya sudah tersedia di Linux)
+- Font `DejaVu` (biasanya sudah tersedia di Linux)
 
 ### Regenerasi ikon dan atlas
 
@@ -261,7 +261,7 @@ python3 scripts/build_icons.py
 Perintah ini membuat:
 
 - `Images/<Kategori>/<Nama>.png` — 52 ikon 100×100
-- `game.png` dan `game.atlas` — atlas Unciv 2048×512
+- `game.png` dan `game.atlas` — atlas Unciv 2048×1024 (termasuk ilustrasi kemenangan)
 - `screenshots/icons.png` — contact sheet semua ikon
 - `preview.png` — banner repo
 - `Images/VictoryIllustrations/Kebangkitan Arkanum/Won.png` — ilustrasi kemenangan
@@ -287,7 +287,7 @@ Validasi penuh ruleset juga sudah dijalankan dengan mesin Unciv 4.22.14-patch1 d
 ## Struktur proyek
 
 ```
-unciv-aetherfall/
+Aetherfall/
 ├── jsons/
 │   ├── ModOptions.json
 │   ├── Techs.json
@@ -309,6 +309,7 @@ unciv-aetherfall/
 │   └── VictoryIllustrations/
 ├── scripts/
 │   ├── build_icons.py
+│   ├── glyphs.py
 │   └── validate.mjs
 ├── screenshots/
 │   └── icons.png
@@ -326,7 +327,7 @@ unciv-aetherfall/
 ## Kredit
 
 - **Ruleset & desain:** panz-08
-- **Ikon:** dibuat khusus dari **Noto Color Emoji** (Google, OFL) di atas badge prosedural
+- **Ikon:** siluet asli buatan khusus untuk mod ini (`scripts/glyphs.py`)
 - **Font preview:** DejaVu Serif / DejaVu Sans
 - **Mesin:** [Unciv](https://github.com/yairm210/Unciv) oleh yairm210 dan kontributor
 
