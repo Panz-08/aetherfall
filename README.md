@@ -21,7 +21,7 @@ Mod fantasy untuk **Unciv**: sihir, naga, elf, kurcaci, orc, iblis, dan lima per
 
 ## Galeri ikon
 
-Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan yang digambar oleh `scripts/glyphs.py`, lalu dikemas ke dalam atlas Unciv. Lingkaran dan warna ditambahkan oleh game.
+Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan, lalu dikemas ke dalam atlas Unciv. Lingkaran dan warna ditambahkan oleh game.
 
 ![Ikon Aetherfall](screenshots/icons.png)
 
@@ -244,29 +244,15 @@ Kalau terjadi konflik nama dengan mod lain, ubah nama objek di salah satu mod at
 
 ---
 
-## Pengembangan
+## Validasi
+
+Semua aset gambar sudah jadi dan ikut di repo, jadi tidak perlu generate ulang untuk memainkan mod.
 
 ### Prasyarat
 
-- Python 3.10+ dengan Pillow
 - Node.js 20+
-- Font `DejaVu` (biasanya sudah tersedia di Linux)
 
-### Regenerasi ikon dan atlas
-
-```bash
-python3 scripts/build_icons.py
-```
-
-Perintah ini membuat:
-
-- `Images/<Kategori>/<Nama>.png` — 52 ikon 100×100
-- `game.png` dan `game.atlas` — atlas Unciv 2048×1024 (termasuk ilustrasi kemenangan)
-- `screenshots/icons.png` — contact sheet semua ikon
-- `preview.png` — banner repo
-- `Images/VictoryIllustrations/Kebangkitan Arkanum/Won.png` — ilustrasi kemenangan
-
-### Validasi
+### Menjalankan validator
 
 ```bash
 node scripts/validate.mjs
@@ -308,8 +294,6 @@ Aetherfall/
 │   ├── NationIcons/
 │   └── VictoryIllustrations/
 ├── scripts/
-│   ├── build_icons.py
-│   ├── glyphs.py
 │   └── validate.mjs
 ├── screenshots/
 │   └── icons.png
@@ -327,7 +311,7 @@ Aetherfall/
 ## Kredit
 
 - **Ruleset & desain:** panz-08
-- **Ikon:** siluet asli buatan khusus untuk mod ini (`scripts/glyphs.py`)
+- **Ikon:** siluet asli buatan khusus untuk mod ini
 - **Font preview:** DejaVu Serif / DejaVu Sans
 - **Mesin:** [Unciv](https://github.com/yairm210/Unciv) oleh yairm210 dan kontributor
 
