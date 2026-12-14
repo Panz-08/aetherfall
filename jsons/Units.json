@@ -128,8 +128,7 @@
       "Rune Pelindung"
     ],
     "uniques": [
-      "[+15]% Strength bonus for [Military] units within [1] tiles",
-      "All adjacent units heal [+5] HP when healing"
+      "[+15]% Strength bonus for [Military] units within [1] tiles"
     ],
     "attackSound": "metalhit",
     "civilopediaText": [
@@ -151,7 +150,6 @@
       "Kulit Naga"
     ],
     "uniques": [
-      "Heals [25] damage if it kills a unit",
       "[+15]% Strength <when attacking>"
     ],
     "attackSound": "horse",
@@ -222,6 +220,8 @@
     "requiredTech": "Archery",
     "uniqueTo": "Konsorsium Sylvaneth",
     "replaces": "Archer",
+    "upgradesTo": "Crossbowman",
+    "obsoleteTech": "Machinery",
     "promotions": [
       "Penjaga Hutan"
     ],
@@ -244,6 +244,8 @@
     "requiredTech": "Bronze Working",
     "uniqueTo": "Benteng Khazadrun",
     "replaces": "Spearman",
+    "upgradesTo": "Pikeman",
+    "obsoleteTech": "Civil Service",
     "promotions": [
       "Rune Pelindung"
     ],
@@ -267,11 +269,12 @@
     "requiredTech": "Iron Working",
     "uniqueTo": "Gerombolan Vashkar",
     "replaces": "Swordsman",
+    "upgradesTo": "Longswordsman",
+    "obsoleteTech": "Steel",
     "promotions": [
       "Tebasan Baja"
     ],
     "uniques": [
-      "[+25]% Strength <when attacking>",
       "Earn [50]% of killed [Military] unit's [Strength] as [Culture]"
     ],
     "attackSound": "metalhit",
@@ -290,11 +293,12 @@
     "requiredTech": "Steel",
     "uniqueTo": "Dominion Infernal",
     "replaces": "Longswordsman",
+    "upgradesTo": "Musketman",
+    "obsoleteTech": "Gunpowder",
     "promotions": [
       "Darah Iblis"
     ],
     "uniques": [
-      "Heals [25] damage if it kills a unit",
       "[+20]% Strength <vs cities>"
     ],
     "attackSound": "metalhit",
@@ -316,6 +320,7 @@
     "requiredResource": "Kristal Mana",
     "uniqueTo": "Principality Arkanum",
     "replaces": "Penyihir Tempur",
+    "upgradesTo": "Penyihir Agung",
     "promotions": [
       "Fokus Arkanum",
       "Jalinan Elemen"
