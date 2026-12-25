@@ -11,7 +11,7 @@ Mod fantasy untuk **Unciv**: sihir, naga, elf, kurcaci, orc, iblis, dan lima per
 
 | Info | Keterangan |
 |---|---|
-| Versi | **1.0.0** |
+| Versi | **1.1.0** |
 | Dibuat untuk | Unciv **4.22.14-patch1** |
 | Tipe | Extension mod (`isBaseRuleset: false`) |
 | Penulis | **panz-08** |
@@ -27,6 +27,16 @@ Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan, l
 
 ---
 
+## Potret & sprite
+
+Potret pemimpin dan sprite unit memakai **pixel art** yang dikemas ke dalam `Characters.atlas` dan `Characters.png` dengan filter `Nearest` agar tetap tajam. Setiap peradaban punya potret pemimpin 256×256, dan ke-14 unit mod punya tiga variasi sprite: dasar, `-1` (warna *inner* peradaban), serta `-2` (warna *outer* peradaban).
+
+![Potret & sprite Aetherfall](screenshots/characters.png)
+
+Sprite unit tampil otomatis pada set unit **AbsoluteUnits** (bawaan Unciv). File sumber potret ada di `Images.Characters/LeaderIcons/`, sedangkan sprite unit ada di `Images.Characters/TileSets/AbsoluteUnits/Units/`.
+
+---
+
 ## Isi mod
 
 | Kategori | Jumlah | Ringkasan |
@@ -38,6 +48,8 @@ Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan, l
 | Sumber daya | 4 | 2 strategic, 1 bonus, 1 luxury |
 | Peningkatan tile | 4 | Tambang Mana, Tambang Mithril, Leyline, Hutan Suci |
 | Promosi | 9 | Sihir, pedang, pertahanan, naga, dan iblis |
+| Potret pemimpin | 5 | Pixel art 256×256 untuk tiap pemimpin peradaban |
+| Sprite unit | 14 | 3 variasi per unit: dasar, `-1` warna inner, `-2` warna outer |
 | Tipe kemenangan | 1 | **Kebangkitan Arkanum** |
 
 ---
@@ -193,14 +205,18 @@ mods/
 └── Aetherfall/
     ├── jsons/
     ├── Images/
-    ├── game.atlas      <- wajib di root mod
-    ├── game.png        <- wajib di root mod
-    ├── Atlases.json
+    ├── Images.Characters/   <- potret pemimpin & sprite unit
+    ├── Atlases.json         <- ["game","Characters"]
+    ├── game.atlas           <- wajib di root mod
+    ├── game.png             <- wajib di root mod
+    ├── Characters.atlas     <- wajib di root mod
+    ├── Characters.png       <- wajib di root mod
     ├── preview.png
+    ├── screenshots/
     └── README.md
 ```
 
-> `game.atlas` dan `game.png` **wajib ada di root folder mod**, sejajar dengan `jsons` dan `Images`. Kalau dua file ini masuk ke dalam `Images/`, ikon mod tidak akan muncul.
+> `game.atlas`/`game.png` dan `Characters.atlas`/`Characters.png` **wajib ada di root folder mod**, sejajar dengan `jsons` dan `Images`. Kalau file-file ini masuk ke dalam `Images/`, ikon serta potret/sprite mod tidak akan muncul. Pastikan `Atlases.json` memuat `game` dan `Characters`.
 
 > Nama folder menentukan nama mod di daftar Unciv. Karena itu folder ini sebaiknya diberi nama **`Aetherfall`**, bukan `aetherfall-main`.
 
@@ -263,8 +279,13 @@ Validator memeriksa:
 - semua JSON valid dan bentuknya sesuai
 - tidak ada nama ganda dalam satu kategori
 - referensi internal mod tidak putus
-- setiap objek punya ikon di atlas
+- setiap objek punya ikon di `game.atlas`
+- `Atlases.json` memuat `game` dan `Characters`
 - koordinat atlas, ukuran PNG, dan file sumber konsisten
+- setiap region `Characters.atlas` punya PNG sumber di `Images.Characters/`, berada dalam batas atlas, dan ukurannya cocok
+- setiap `leaderName` punya potret `LeaderIcons/<leaderName>`
+- setiap unit punya sprite dasar, `-1`, dan `-2` di `TileSets/AbsoluteUnits/Units/`
+- `Characters.atlas` memakai filter `Nearest` agar pixel art tetap tajam
 
 Validasi penuh ruleset juga sudah dijalankan dengan mesin Unciv 4.22.14-patch1 dan menghasilkan **severity OK**.
 
@@ -293,14 +314,22 @@ Aetherfall/
 │   ├── UnitPromotionIcons/
 │   ├── NationIcons/
 │   └── VictoryIllustrations/
+├── Images.Characters/       <- sumber PNG atlas Characters
+│   ├── LeaderIcons/         <- 5 potret pemimpin (256×256)
+│   └── TileSets/
+│       └── AbsoluteUnits/
+│           └── Units/       <- 14 unit × 3 variasi sprite
 ├── scripts/
 │   └── validate.mjs
 ├── screenshots/
+│   ├── characters.png       <- pratinjau potret & sprite
 │   └── icons.png
 ├── .github/workflows/ci.yml
 ├── Atlases.json
 ├── game.atlas
 ├── game.png
+├── Characters.atlas
+├── Characters.png
 ├── preview.png
 ├── LICENSE
 └── README.md
@@ -311,7 +340,8 @@ Aetherfall/
 ## Kredit
 
 - **Ruleset & desain:** panz-08
-- **Ikon:** siluet asli buatan khusus untuk mod ini
+- **Ikon UI:** siluet asli buatan khusus untuk mod ini
+- **Potret & sprite unit:** pixel art asli buatan khusus untuk mod ini
 - **Font preview:** DejaVu Serif / DejaVu Sans
 - **Mesin:** [Unciv](https://github.com/yairm210/Unciv) oleh yairm210 dan kontributor
 
