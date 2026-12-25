@@ -1,0 +1,335 @@
+
+Characters.png
+size: 2048, 2048
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+LeaderIcons/Aelithra Vaelor
+  rotate: false
+  xy: 2, 2
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+LeaderIcons/Malzareth Vex
+  rotate: false
+  xy: 262, 2
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+LeaderIcons/Seraphine Aldraste
+  rotate: false
+  xy: 522, 2
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+LeaderIcons/Thorgrim Runebrand
+  rotate: false
+  xy: 782, 2
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+LeaderIcons/Urgash Skullmaw
+  rotate: false
+  xy: 1042, 2
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Arkanis Kerajaan-1
+  rotate: false
+  xy: 1302, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Arkanis Kerajaan-2
+  rotate: false
+  xy: 1496, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Arkanis Kerajaan
+  rotate: false
+  xy: 1690, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ksatria Iblis-1
+  rotate: false
+  xy: 2, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ksatria Iblis-2
+  rotate: false
+  xy: 196, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ksatria Iblis
+  rotate: false
+  xy: 390, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Legiuner Infernal-1
+  rotate: false
+  xy: 584, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Legiuner Infernal-2
+  rotate: false
+  xy: 778, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Legiuner Infernal
+  rotate: false
+  xy: 972, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Muda-1
+  rotate: false
+  xy: 1166, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Muda-2
+  rotate: false
+  xy: 1360, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Muda
+  rotate: false
+  xy: 1554, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Purba-1
+  rotate: false
+  xy: 1748, 262
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Purba-2
+  rotate: false
+  xy: 2, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Naga Purba
+  rotate: false
+  xy: 196, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pemanah Sylvaneth-1
+  rotate: false
+  xy: 390, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pemanah Sylvaneth-2
+  rotate: false
+  xy: 584, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pemanah Sylvaneth
+  rotate: false
+  xy: 778, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pendekar Pedang-1
+  rotate: false
+  xy: 972, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pendekar Pedang-2
+  rotate: false
+  xy: 1166, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pendekar Pedang
+  rotate: false
+  xy: 1360, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penempa Rune-1
+  rotate: false
+  xy: 1554, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penempa Rune-2
+  rotate: false
+  xy: 1748, 428
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penempa Rune
+  rotate: false
+  xy: 2, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penjaga Khazad-1
+  rotate: false
+  xy: 196, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penjaga Khazad-2
+  rotate: false
+  xy: 390, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penjaga Khazad
+  rotate: false
+  xy: 584, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Agung-1
+  rotate: false
+  xy: 778, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Agung-2
+  rotate: false
+  xy: 972, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Agung
+  rotate: false
+  xy: 1166, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Magang-1
+  rotate: false
+  xy: 1360, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Magang-2
+  rotate: false
+  xy: 1554, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Magang
+  rotate: false
+  xy: 1748, 594
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tempur-1
+  rotate: false
+  xy: 2, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tempur-2
+  rotate: false
+  xy: 196, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tempur
+  rotate: false
+  xy: 390, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Prajurit Gerombolan-1
+  rotate: false
+  xy: 584, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Prajurit Gerombolan-2
+  rotate: false
+  xy: 778, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Prajurit Gerombolan
+  rotate: false
+  xy: 972, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ranger Hutan-1
+  rotate: false
+  xy: 1166, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ranger Hutan-2
+  rotate: false
+  xy: 1360, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Ranger Hutan
+  rotate: false
+  xy: 1554, 760
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
