@@ -74,5 +74,51 @@
         "text": "Rimbun kecil yang dijaga oleh penjaga roh. Penduduk datang untuk berdoa, berdamai dengan masa lalu, dan meminta izin sebelum menebang pohon."
       }
     ]
+  },
+  {
+    "name": "Sumur Elemen",
+    "techRequired": "Studi Arkanum",
+    "turnsToBuild": 6,
+    "science": 1,
+    "production": 1,
+    "uniques": [
+      "Can only be built to improve a resource"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Menimba inti elemen."
+      }
+    ]
+  },
+  {
+    "name": "Menara Pengintai",
+    "techRequired": "Perjanjian Roh",
+    "turnsToBuild": 5,
+    "terrainsCanBeBuiltOn": [
+      "Land"
+    ],
+    "uniques": [
+      "Gives a defensive bonus of [50]%"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pos jaga perbatasan."
+      }
+    ]
+  },
+  {
+    "name": "Altar Leluhur",
+    "techRequired": "Perjanjian Roh",
+    "turnsToBuild": 6,
+    "terrainsCanBeBuiltOn": [
+      "Land"
+    ],
+    "faith": 2,
+    "culture": 1,
+    "civilopediaText": [
+      {
+        "text": "Tempat memanggil ingatan lama."
+      }
+    ]
   }
 ]

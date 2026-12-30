@@ -111,5 +111,87 @@
         "text": "Bunga pucat yang hanya mekar di bawah cahaya bulan. Nektarnya dipakai untuk tinta mantra, parfum istana, dan ramuan penenang."
       }
     ]
+  },
+  {
+    "name": "Inti Elemen",
+    "resourceType": "Strategic",
+    "terrainsCanBeFoundOn": [
+      "Plains",
+      "Desert",
+      "Tundra",
+      "Hill"
+    ],
+    "improvement": "Sumur Elemen",
+    "revealedBy": "Studi Arkanum",
+    "production": 1,
+    "improvementStats": {
+      "science": 1
+    },
+    "majorDepositAmount": {
+      "sparse": 2,
+      "default": 4,
+      "abundant": 6
+    },
+    "minorDepositAmount": {
+      "sparse": 1,
+      "default": 2,
+      "abundant": 3
+    },
+    "uniques": [
+      "Generated with weight [25] <in [Plains] tiles>",
+      "Generated with weight [20] <in [Desert] tiles>",
+      "Generated with weight [20] <in [Tundra] tiles>",
+      "Generated with weight [15] <in [Hill] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bahan bakar sihir elemen."
+      }
+    ]
+  },
+  {
+    "name": "Sutra Roh",
+    "resourceType": "Luxury",
+    "terrainsCanBeFoundOn": [
+      "Forest",
+      "Jungle"
+    ],
+    "improvement": "Plantation",
+    "gold": 2,
+    "improvementStats": {
+      "gold": 1,
+      "culture": 1
+    },
+    "uniques": [
+      "Generated with weight [14] <in [Forest] tiles>",
+      "Generated with weight [14] <in [Jungle] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Benang yang berpendar di malam hari."
+      }
+    ]
+  },
+  {
+    "name": "Rumput Naga",
+    "resourceType": "Bonus",
+    "terrainsCanBeFoundOn": [
+      "Grassland",
+      "Plains"
+    ],
+    "improvement": "Plantation",
+    "food": 1,
+    "improvementStats": {
+      "food": 1
+    },
+    "uniques": [
+      "Generated with weight [20] <in [Grassland] tiles>",
+      "Generated with weight [15] <in [Plains] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Rumput hangat kesukaan anak naga."
+      }
+    ]
   }
 ]
