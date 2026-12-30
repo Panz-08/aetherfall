@@ -1,0 +1,629 @@
+
+Expansion.png
+size: 2048, 2048
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+TileSets/AbsoluteUnits/Units/Burung Api-1
+  rotate: false
+  xy: 2, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Burung Api-2
+  rotate: false
+  xy: 196, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Burung Api
+  rotate: false
+  xy: 390, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Golem Rune-1
+  rotate: false
+  xy: 584, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Golem Rune-2
+  rotate: false
+  xy: 778, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Golem Rune
+  rotate: false
+  xy: 972, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Griffin Kerajaan-1
+  rotate: false
+  xy: 1166, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Griffin Kerajaan-2
+  rotate: false
+  xy: 1360, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Griffin Kerajaan
+  rotate: false
+  xy: 1554, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Kura-Kura Benteng-1
+  rotate: false
+  xy: 1748, 2
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Kura-Kura Benteng-2
+  rotate: false
+  xy: 2, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Kura-Kura Benteng
+  rotate: false
+  xy: 196, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Laba-Laba Kristal-1
+  rotate: false
+  xy: 390, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Laba-Laba Kristal-2
+  rotate: false
+  xy: 584, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Laba-Laba Kristal
+  rotate: false
+  xy: 778, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pengawal Kristal-1
+  rotate: false
+  xy: 972, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pengawal Kristal-2
+  rotate: false
+  xy: 1166, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Pengawal Kristal
+  rotate: false
+  xy: 1360, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Air-1
+  rotate: false
+  xy: 1554, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Air-2
+  rotate: false
+  xy: 1748, 168
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Air
+  rotate: false
+  xy: 2, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Angin-1
+  rotate: false
+  xy: 196, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Angin-2
+  rotate: false
+  xy: 390, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Angin
+  rotate: false
+  xy: 584, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Api-1
+  rotate: false
+  xy: 778, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Api-2
+  rotate: false
+  xy: 972, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Api
+  rotate: false
+  xy: 1166, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Es-1
+  rotate: false
+  xy: 1360, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Es-2
+  rotate: false
+  xy: 1554, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Es
+  rotate: false
+  xy: 1748, 334
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tanah-1
+  rotate: false
+  xy: 2, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tanah-2
+  rotate: false
+  xy: 196, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Penyihir Tanah
+  rotate: false
+  xy: 390, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Raksasa Es-1
+  rotate: false
+  xy: 584, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Raksasa Es-2
+  rotate: false
+  xy: 778, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Raksasa Es
+  rotate: false
+  xy: 972, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Serigala Bayangan-1
+  rotate: false
+  xy: 1166, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Serigala Bayangan-2
+  rotate: false
+  xy: 1360, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Serigala Bayangan
+  rotate: false
+  xy: 1554, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Treant Purba-1
+  rotate: false
+  xy: 1748, 500
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Treant Purba-2
+  rotate: false
+  xy: 2, 666
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+TileSets/AbsoluteUnits/Units/Treant Purba
+  rotate: false
+  xy: 196, 666
+  size: 190, 162
+  orig: 190, 162
+  offset: 0, 0
+  index: -1
+BuildingIcons/Akademi Bintang
+  rotate: false
+  xy: 390, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Altar Elemen
+  rotate: false
+  xy: 494, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Arena Darah
+  rotate: false
+  xy: 598, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Gerbang Kristal
+  rotate: false
+  xy: 702, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Jantung Hutan
+  rotate: false
+  xy: 806, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Kandang Griffin
+  rotate: false
+  xy: 910, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Lumbung Rune
+  rotate: false
+  xy: 1014, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Menara Jam Bintang
+  rotate: false
+  xy: 1118, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Obelisk Elemen
+  rotate: false
+  xy: 1222, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Takhta Jurang
+  rotate: false
+  xy: 1326, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Taman Rembulan
+  rotate: false
+  xy: 1430, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+BuildingIcons/Tungku Abadi
+  rotate: false
+  xy: 1534, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ImprovementIcons/Altar Leluhur
+  rotate: false
+  xy: 1638, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ImprovementIcons/Menara Pengintai
+  rotate: false
+  xy: 1742, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ImprovementIcons/Sumur Elemen
+  rotate: false
+  xy: 1846, 666
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyBranchIcons/Jalan Arkanum
+  rotate: false
+  xy: 2, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Ajaran Elemen
+  rotate: false
+  xy: 106, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Arsip Bintang
+  rotate: false
+  xy: 210, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Benteng Mantra
+  rotate: false
+  xy: 314, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Jalan Arkanum Complete
+  rotate: false
+  xy: 418, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Konvergensi
+  rotate: false
+  xy: 522, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+PolicyIcons/Perjanjian Penjaga
+  rotate: false
+  xy: 626, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ResourceIcons/Inti Elemen
+  rotate: false
+  xy: 730, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ResourceIcons/Rumput Naga
+  rotate: false
+  xy: 834, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+ResourceIcons/Sutra Roh
+  rotate: false
+  xy: 938, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Burung Api
+  rotate: false
+  xy: 1042, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Golem Rune
+  rotate: false
+  xy: 1146, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Griffin Kerajaan
+  rotate: false
+  xy: 1250, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Kura-Kura Benteng
+  rotate: false
+  xy: 1354, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Laba-Laba Kristal
+  rotate: false
+  xy: 1458, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Pengawal Kristal
+  rotate: false
+  xy: 1562, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Penyihir Air
+  rotate: false
+  xy: 1666, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Penyihir Angin
+  rotate: false
+  xy: 1770, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Penyihir Api
+  rotate: false
+  xy: 1874, 832
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Penyihir Es
+  rotate: false
+  xy: 2, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Penyihir Tanah
+  rotate: false
+  xy: 106, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Raksasa Es
+  rotate: false
+  xy: 210, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Serigala Bayangan
+  rotate: false
+  xy: 314, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitIcons/Treant Purba
+  rotate: false
+  xy: 418, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Arus Air
+  rotate: false
+  xy: 522, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Kulit Batu
+  rotate: false
+  xy: 626, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Langkah Angin
+  rotate: false
+  xy: 730, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Mata Arwah
+  rotate: false
+  xy: 834, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Napas Beku
+  rotate: false
+  xy: 938, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Nyala Abadi
+  rotate: false
+  xy: 1042, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Sentuhan Api
+  rotate: false
+  xy: 1146, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
+UnitPromotionIcons/Taring Liar
+  rotate: false
+  xy: 1250, 936
+  size: 100, 100
+  orig: 100, 100
+  offset: 0, 0
+  index: -1
