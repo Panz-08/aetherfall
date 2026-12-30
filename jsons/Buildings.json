@@ -158,5 +158,188 @@
         "text": "Keajaiban Zaman Arkanum. Menara ini menyatukan semua jalur sihir ke satu titik, dan siapa pun yang menyelesaikannya akan menulis ulang batas antara dunia fana dan dunia ide."
       }
     ]
+  },
+  {
+    "name": "Obelisk Elemen",
+    "requiredTech": "Jalinan Elemen",
+    "science": 3,
+    "culture": 2,
+    "isWonder": true,
+    "cost": 400,
+    "uniques": [
+      "New [Archery] units start with [15] XP [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Empat batu, empat arah, satu keseimbangan."
+      }
+    ]
+  },
+  {
+    "name": "Jantung Hutan",
+    "requiredTech": "Perjanjian Roh",
+    "faith": 3,
+    "isWonder": true,
+    "cost": 300,
+    "uniques": [
+      "Free [Treant Purba] appears",
+      "[+1 Faith] from [Forest] tiles [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Detaknya terdengar saat malam."
+      }
+    ]
+  },
+  {
+    "name": "Tungku Abadi",
+    "requiredTech": "Tempa Rune",
+    "production": 3,
+    "isWonder": true,
+    "cost": 250,
+    "uniques": [
+      "Free [Golem Rune] appears",
+      "[+15]% Production when constructing [All] buildings [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Api yang tidak pernah padam."
+      }
+    ]
+  },
+  {
+    "name": "Akademi Bintang",
+    "requiredTech": "Sihir Tinggi",
+    "science": 4,
+    "isWonder": true,
+    "cost": 500,
+    "uniques": [
+      "Free Great Person",
+      "[+25]% Great Person generation [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Langit sebagai papan tulis."
+      }
+    ]
+  },
+  {
+    "name": "Arena Darah",
+    "requiredTech": "Ilmu Pedang",
+    "culture": 2,
+    "happiness": 2,
+    "isWonder": true,
+    "cost": 400,
+    "uniques": [
+      "New [Melee] units start with [15] XP [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Sorak penonton menjadi latihan."
+      }
+    ]
+  },
+  {
+    "name": "Takhta Jurang",
+    "requiredTech": "Panggilan Iblis",
+    "culture": 4,
+    "isWonder": true,
+    "cost": 400,
+    "uniques": [
+      "[+15]% Production when constructing [Mounted] units [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Kekuasaan selalu ada harganya."
+      }
+    ]
+  },
+  {
+    "name": "Altar Elemen",
+    "requiredTech": "Jalinan Elemen",
+    "maintenance": 1,
+    "faith": 1,
+    "science": 2,
+    "cost": 120,
+    "uniques": [
+      "[+1 Science] from [Inti Elemen] tiles [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Tempat penyihir memulihkan fokus."
+      }
+    ]
+  },
+  {
+    "name": "Kandang Griffin",
+    "requiredTech": "Lore Naga",
+    "maintenance": 2,
+    "production": 2,
+    "cost": 160,
+    "uniques": [
+      "New [Mounted] units start with [15] XP [in this city]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Sarang tinggi di tepi benteng."
+      }
+    ]
+  },
+  {
+    "name": "Menara Jam Bintang",
+    "requiredTech": "Sihir Tinggi",
+    "science": 3,
+    "isWonder": true,
+    "cost": 450,
+    "uniques": [
+      "[+15]% Production when constructing [All] buildings [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Setiap detaknya dihitung para sarjana."
+      }
+    ]
+  },
+  {
+    "name": "Taman Rembulan",
+    "requiredTech": "Perjanjian Roh",
+    "culture": 3,
+    "isWonder": true,
+    "cost": 300,
+    "uniques": [
+      "[+1 Happiness] [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bunganya mekar tanpa matahari."
+      }
+    ]
+  },
+  {
+    "name": "Gerbang Kristal",
+    "requiredTech": "Jalinan Elemen",
+    "gold": 4,
+    "isWonder": true,
+    "cost": 400,
+    "uniques": [
+      "[+2 Gold] from [Kristal Mana] tiles [in all cities]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pintu yang bersenandung pelan."
+      }
+    ]
+  },
+  {
+    "name": "Lumbung Rune",
+    "requiredTech": "Tempa Rune",
+    "maintenance": 1,
+    "food": 3,
+    "cost": 100,
+    "civilopediaText": [
+      {
+        "text": "Rune menjaga gandum tetap segar."
+      }
+    ]
   }
 ]
