@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Jalan Arkanum",
+    "era": "Medieval era",
+    "priorities": {
+      "Neutral": 0,
+      "Cultural": 5,
+      "Diplomatic": 0,
+      "Domination": 5,
+      "Scientific": 10
+    },
+    "uniques": [
+      "[+2 Science] [in capital]"
+    ],
+    "policies": [
+      {
+        "name": "Ajaran Elemen",
+        "uniques": [
+          "New [Archery] units start with [15] XP [in all cities]"
+        ],
+        "row": 1,
+        "column": 2
+      },
+      {
+        "name": "Perjanjian Penjaga",
+        "uniques": [
+          "[+20]% Production when constructing [Mounted] units [in all cities]"
+        ],
+        "row": 1,
+        "column": 4
+      },
+      {
+        "name": "Arsip Bintang",
+        "uniques": [
+          "[+2 Science] from every [Perpustakaan Arkanum]"
+        ],
+        "row": 2,
+        "column": 1,
+        "requires": [
+          "Ajaran Elemen"
+        ]
+      },
+      {
+        "name": "Benteng Mantra",
+        "uniques": [
+          "[+20]% Production when constructing [All] wonders [in all cities]"
+        ],
+        "row": 2,
+        "column": 3,
+        "requires": [
+          "Ajaran Elemen"
+        ]
+      },
+      {
+        "name": "Konvergensi",
+        "uniques": [
+          "[+25]% Great Person generation [in all cities]"
+        ],
+        "row": 2,
+        "column": 5,
+        "requires": [
+          "Perjanjian Penjaga"
+        ]
+      },
+      {
+        "name": "Jalan Arkanum Complete",
+        "uniques": [
+          "Free Great Person",
+          "[+1 Happiness] [in all cities]"
+        ]
+      }
+    ]
+  }
+]
