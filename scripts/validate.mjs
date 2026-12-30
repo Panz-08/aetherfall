@@ -3,7 +3,7 @@
 // - semua JSON dapat diparse dan bentuknya sesuai
 // - tidak ada nama ganda di dalam satu kategori
 // - referensi internal antar-objek mod tidak putus
-// - setiap objek punya ikon di game.atlas
+// - setiap objek punya ikon di atlas mod (game/Characters/Expansion)
 // - atlas, file PNG, dan preview konsisten
 //
 // Catatan: referensi ke objek ruleset dasar (Civ V - Vanilla) sengaja
@@ -47,6 +47,20 @@ function pngSize(file) {
   }
 }
 
+function walkPngs(dir) {
+  if (!fs.existsSync(dir)) return;
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.toLowerCase().endsWith('.png') && !isPng(full)) {
+        fail(`${path.relative(root, full)}: bukan PNG valid`);
+      }
+    }
+  };
+  walk(dir);
+}
+
 const JSON_FILES = [
   'jsons/ModOptions.json',
   'jsons/Techs.json',
@@ -56,6 +70,7 @@ const JSON_FILES = [
   'jsons/TileResources.json',
   'jsons/TileImprovements.json',
   'jsons/UnitPromotions.json',
+  'jsons/Policies.json',
   'jsons/VictoryTypes.json',
 ];
 
@@ -85,7 +100,13 @@ const buildings = docs['jsons/Buildings.json'] ?? [];
 const resources = docs['jsons/TileResources.json'] ?? [];
 const improvements = docs['jsons/TileImprovements.json'] ?? [];
 const promotions = docs['jsons/UnitPromotions.json'] ?? [];
+const policyBranches = docs['jsons/Policies.json'] ?? [];
 const victories = docs['jsons/VictoryTypes.json'] ?? [];
+
+const policies = [];
+for (const branch of policyBranches) {
+  if (Array.isArray(branch?.policies)) policies.push(...branch.policies);
+}
 
 const sets = {
   techs: new Set(techs.map((x) => x.name)),
@@ -95,6 +116,8 @@ const sets = {
   resources: new Set(resources.map((x) => x.name)),
   improvements: new Set(improvements.map((x) => x.name)),
   promotions: new Set(promotions.map((x) => x.name)),
+  policyBranches: new Set(policyBranches.map((x) => x.name)),
+  policies: new Set(policies.map((x) => x.name)),
   victories: new Set(victories.map((x) => x.name)),
 };
 
@@ -117,6 +140,8 @@ checkUnique(buildings, 'Buildings');
 checkUnique(resources, 'TileResources');
 checkUnique(improvements, 'TileImprovements');
 checkUnique(promotions, 'UnitPromotions');
+checkUnique(policyBranches, 'Policies');
+checkUnique(policies, 'Policies (kebijakan)');
 checkUnique(victories, 'VictoryTypes');
 
 // --- referensi internal mod ---
@@ -149,6 +174,9 @@ for (const unit of units) {
   if (unit.uniqueTo) requireSet(unit.uniqueTo, sets.nations, `Unit "${unit.name}"`);
   for (const promo of unit.promotions ?? []) {
     requireSet(promo, sets.promotions, `Unit "${unit.name}"`);
+  }
+  if (unit.requiredResource && sets.resources.has(unit.requiredResource)) {
+    requireSet(unit.requiredResource, sets.resources, `Unit "${unit.name}"`);
   }
   if (unit.upgradesTo && sets.units.has(unit.upgradesTo)) {
     requireSet(unit.upgradesTo, sets.units, `Unit "${unit.name}"`);
@@ -187,6 +215,24 @@ for (const promotion of promotions) {
   }
 }
 
+for (const branch of policyBranches) {
+  if (!branch?.name) continue;
+  if (typeof branch.era !== 'string' || !branch.era) {
+    fail(`Policy branch "${branch.name}": era wajib diisi`);
+  }
+  if (!Array.isArray(branch.policies) || branch.policies.length === 0) {
+    fail(`Policy branch "${branch.name}": minimal satu kebijakan`);
+    continue;
+  }
+  const branchPolicyNames = new Set(branch.policies.map((p) => p?.name));
+  for (const policy of branch.policies) {
+    if (!policy?.name) continue;
+    for (const req of policy.requires ?? []) {
+      requireSet(req, branchPolicyNames, `Policy "${policy.name}"`);
+    }
+  }
+}
+
 const milestoneNames = new Set();
 for (const victory of victories) {
   if (!Array.isArray(victory.milestones) || victory.milestones.length === 0) {
@@ -207,207 +253,159 @@ for (const victory of victories) {
 // Unciv menulis ulang file ini tanpa tanda kutip ([game]) saat mengemas atlas.
 const atlases = fs.readFileSync(path.join(root, 'Atlases.json'), 'utf8')
   .trim().replace(/^\[|\]$/g, '').split(',').map((s) => s.trim().replace(/^"|"$/g, ''));
-if (!atlases.includes('game')) {
-  fail('Atlases.json: harus berisi minimal ["game"]');
-}
-if (!atlases.includes('Characters')) {
-  fail('Atlases.json: harus memuat "Characters" untuk potret & sprite');
+for (const required of ['game', 'Characters', 'Expansion']) {
+  if (!atlases.includes(required)) {
+    fail(`Atlases.json: harus memuat "${required}"`);
+  }
 }
 
-// --- atlas ---
-const atlasFile = path.join(root, 'game.atlas');
-let atlasRegions = [];
-if (!fs.existsSync(atlasFile)) {
-  fail('game.atlas tidak ditemukan di root mod');
-} else {
+// --- parser & validator atlas ---
+function parseAtlasFile(atlasName, options) {
+  const {
+    sourceDir,
+    requireNearest = false,
+    iconSizeCheck = false,
+  } = options;
+  const atlasFile = path.join(root, `${atlasName}.atlas`);
+  const regions = [];
+  const sourceDirRel = path.relative(root, sourceDir);
+
+  if (!fs.existsSync(sourceDir)) fail(`Folder ${sourceDirRel} tidak ditemukan`);
+  if (!fs.existsSync(atlasFile)) {
+    fail(`${atlasName}.atlas tidak ditemukan di root mod`);
+    return regions;
+  }
+
   const lines = fs.readFileSync(atlasFile, 'utf8').split(/\r?\n/);
   while (lines.length && !lines[0].trim()) lines.shift();
   const pngName = lines[0]?.trim();
   const pngPath = path.join(root, pngName || '');
   if (!pngName || !fs.existsSync(pngPath)) {
-    fail(`game.atlas: file atlas "${pngName}" tidak ditemukan`);
+    fail(`${atlasName}.atlas: file atlas "${pngName}" tidak ditemukan`);
   } else if (!isPng(pngPath)) {
     fail(`${pngName}: bukan berkas PNG yang valid`);
+  }
+
+  if (requireNearest) {
+    const filterLine = lines.find((line) => line.startsWith('filter:'));
+    if (!filterLine || !/\bNearest\b/.test(filterLine)) {
+      fail(`${atlasName}.atlas: filter harus memakai Nearest agar pixel art tetap tajam`);
+    }
   }
 
   const sizeLine = lines.find((line) => line.startsWith('size:'));
   const match = sizeLine?.match(/size:\s*(\d+)\s*,\s*(\d+)/);
   if (!match) {
-    fail('game.atlas: baris "size: W, H" tidak ditemukan');
-  } else {
-    const atlasWidth = Number(match[1]);
-    const atlasHeight = Number(match[2]);
-    if (pngName && fs.existsSync(pngPath)) {
-      const actual = pngSize(pngPath);
-      if (actual.width !== atlasWidth || actual.height !== atlasHeight) {
-        fail(`game.png berukuran ${actual.width}x${actual.height}, tetapi atlas menyatakan ${atlasWidth}x${atlasHeight}`);
-      }
-    }
-
-    let region = null;
-    let xy = null;
-    let size = null;
-    const flush = () => {
-      if (!region) return;
-      if (!xy || !size) {
-        fail(`game.atlas: region "${region}" tidak punya xy/size`);
-        return;
-      }
-      if (
-        xy[0] < 0 || xy[1] < 0 ||
-        xy[0] + size[0] > atlasWidth ||
-        xy[1] + size[1] > atlasHeight
-      ) {
-        fail(`game.atlas: region "${region}" keluar dari batas atlas ${atlasWidth}x${atlasHeight}`);
-      }
-      atlasRegions.push(region);
-    };
-
-    for (const raw of lines.slice(1)) {
-      const line = raw.trim();
-      if (!line) continue;
-      const indented = raw.startsWith(' ') || raw.startsWith('\t');
-      if (!indented) {
-        if (/^(size|format|filter|repeat):/.test(line)) continue;
-        flush();
-        region = line;
-        xy = null;
-        size = null;
-        continue;
-      }
-      const xyMatch = line.match(/^xy:\s*(\d+)\s*,\s*(\d+)/);
-      if (xyMatch) xy = [Number(xyMatch[1]), Number(xyMatch[2])];
-      const sizeMatch = line.match(/^size:\s*(\d+)\s*,\s*(\d+)/);
-      if (sizeMatch) size = [Number(sizeMatch[1]), Number(sizeMatch[2])];
-    }
-    flush();
+    fail(`${atlasName}.atlas: baris "size: W, H" tidak ditemukan`);
+    return regions;
   }
+
+  const atlasWidth = Number(match[1]);
+  const atlasHeight = Number(match[2]);
+  if (pngName && fs.existsSync(pngPath)) {
+    const actual = pngSize(pngPath);
+    if (actual.width !== atlasWidth || actual.height !== atlasHeight) {
+      fail(`${pngName} berukuran ${actual.width}x${actual.height}, tetapi ${atlasName}.atlas menyatakan ${atlasWidth}x${atlasHeight}`);
+    }
+  }
+
+  let region = null;
+  let xy = null;
+  let size = null;
+  const flush = () => {
+    if (!region) return;
+    if (!xy || !size) {
+      fail(`${atlasName}.atlas: region "${region}" tidak punya xy/size`);
+      return;
+    }
+    if (
+      xy[0] < 0 || xy[1] < 0 ||
+      xy[0] + size[0] > atlasWidth ||
+      xy[1] + size[1] > atlasHeight
+    ) {
+      fail(`${atlasName}.atlas: region "${region}" keluar dari batas atlas ${atlasWidth}x${atlasHeight}`);
+    }
+    regions.push({ name: region, xy, size });
+  };
+
+  for (const raw of lines.slice(1)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const indented = raw.startsWith(' ') || raw.startsWith('\t');
+    if (!indented) {
+      if (/^(size|format|filter|repeat):/.test(line)) continue;
+      flush();
+      region = line;
+      xy = null;
+      size = null;
+      continue;
+    }
+    const xyMatch = line.match(/^xy:\s*(\d+)\s*,\s*(\d+)/);
+    if (xyMatch) xy = [Number(xyMatch[1]), Number(xyMatch[2])];
+    const sizeMatch = line.match(/^size:\s*(\d+)\s*,\s*(\d+)/);
+    if (sizeMatch) size = [Number(sizeMatch[1]), Number(sizeMatch[2])];
+  }
+  flush();
+
+  const label = atlasName === 'game' ? 'game.atlas' : `${atlasName}.atlas`;
+  if (regions.length === 0) {
+    fail(`${label}: tidak ada region`);
+  }
+  const names = regions.map((r) => r.name);
+  if (new Set(names).size !== names.length) fail(`${label}: ada nama region ganda`);
+
+  for (const { name, size: regionSize } of regions) {
+    const source = path.join(sourceDir, `${name}.png`);
+    if (!fs.existsSync(source)) {
+      fail(`Region ${atlasName} "${name}" tidak punya file sumber ${sourceDirRel}/${name}.png`);
+      continue;
+    }
+    if (!isPng(source)) {
+      fail(`${sourceDirRel}/${name}.png: bukan berkas PNG yang valid`);
+      continue;
+    }
+    const { width, height } = pngSize(source);
+    if (width !== regionSize[0] || height !== regionSize[1]) {
+      fail(`${sourceDirRel}/${name}.png: berukuran ${width}x${height}, tetapi region di ${label} berukuran ${regionSize[0]}x${regionSize[1]}`);
+    }
+    if (iconSizeCheck && !name.startsWith('VictoryIllustrations/') && (width !== 100 || height !== 100)) {
+      fail(`${sourceDirRel}/${name}.png: harus 100x100, bukan ${width}x${height}`);
+    }
+  }
+
+  return regions;
 }
 
-if (atlasRegions.length === 0) fail('game.atlas: tidak ada region ikon');
-const regionSet = new Set(atlasRegions);
-if (regionSet.size !== atlasRegions.length) fail('game.atlas: ada nama region ganda');
+// --- atlas game: ikon utama ---
+const gameRegions = parseAtlasFile('game', {
+  sourceDir: path.join(root, 'Images'),
+  iconSizeCheck: true,
+});
+const gameRegionNames = gameRegions.map((r) => r.name);
+const gameRegionSet = new Set(gameRegionNames);
 
-// file sumber tiap region + ukuran ikon
-for (const name of atlasRegions) {
-  const source = path.join(root, 'Images', `${name}.png`);
-  if (!fs.existsSync(source)) {
-    fail(`Region "${name}" tidak punya file sumber Images/${name}.png`);
-    continue;
-  }
-  if (!isPng(source)) {
-    fail(`Images/${name}.png: bukan berkas PNG yang valid`);
-    continue;
-  }
-  const { width, height } = pngSize(source);
-  if (!name.startsWith('VictoryIllustrations/') && (width !== 100 || height !== 100)) {
-    fail(`Images/${name}.png: harus 100x100, bukan ${width}x${height}`);
-  }
-}
-
-// --- atlas Characters: potret pemimpin & sprite unit pixel art ---
+// --- atlas Characters: potret pemimpin & sprite unit pixel art lama ---
 const charactersImagesDir = path.join(root, 'Images.Characters');
-const charactersRegions = [];
-const charactersAtlasFile = path.join(root, 'Characters.atlas');
-if (!fs.existsSync(charactersImagesDir)) {
-  fail('Folder Images.Characters tidak ditemukan');
-}
-if (!fs.existsSync(charactersAtlasFile)) {
-  fail('Characters.atlas tidak ditemukan di root mod');
-} else {
-  const lines = fs.readFileSync(charactersAtlasFile, 'utf8').split(/\r?\n/);
-  while (lines.length && !lines[0].trim()) lines.shift();
-  const pngName = lines[0]?.trim();
-  const pngPath = path.join(root, pngName || '');
-  if (!pngName || !fs.existsSync(pngPath)) {
-    fail(`Characters.atlas: file atlas "${pngName}" tidak ditemukan`);
-  } else if (!isPng(pngPath)) {
-    fail(`${pngName}: bukan berkas PNG yang valid`);
-  }
+const charactersRegions = parseAtlasFile('Characters', {
+  sourceDir: charactersImagesDir,
+  requireNearest: true,
+});
+const charactersRegionSet = new Set(charactersRegions.map((r) => r.name));
 
-  const filterLine = lines.find((line) => line.startsWith('filter:'));
-  if (!filterLine || !/\bNearest\b/.test(filterLine)) {
-    fail('Characters.atlas: filter harus memakai Nearest agar pixel art tetap tajam');
-  }
+// --- atlas Expansion: ikon & sprite tambahan 1.2.0 ---
+const expansionImagesDir = path.join(root, 'Images.Expansion');
+const expansionRegions = parseAtlasFile('Expansion', {
+  sourceDir: expansionImagesDir,
+  requireNearest: true,
+});
+const expansionRegionSet = new Set(expansionRegions.map((r) => r.name));
 
-  const sizeLine = lines.find((line) => line.startsWith('size:'));
-  const match = sizeLine?.match(/size:\s*(\d+)\s*,\s*(\d+)/);
-  if (!match) {
-    fail('Characters.atlas: baris "size: W, H" tidak ditemukan');
-  } else {
-    const atlasWidth = Number(match[1]);
-    const atlasHeight = Number(match[2]);
-    if (pngName && fs.existsSync(pngPath)) {
-      const actual = pngSize(pngPath);
-      if (actual.width !== atlasWidth || actual.height !== atlasHeight) {
-        fail(`${pngName} berukuran ${actual.width}x${actual.height}, tetapi Characters.atlas menyatakan ${atlasWidth}x${atlasHeight}`);
-      }
-    }
-
-    let region = null;
-    let xy = null;
-    let size = null;
-    const flush = () => {
-      if (!region) return;
-      if (!xy || !size) {
-        fail(`Characters.atlas: region "${region}" tidak punya xy/size`);
-        return;
-      }
-      if (
-        xy[0] < 0 || xy[1] < 0 ||
-        xy[0] + size[0] > atlasWidth ||
-        xy[1] + size[1] > atlasHeight
-      ) {
-        fail(`Characters.atlas: region "${region}" keluar dari batas atlas ${atlasWidth}x${atlasHeight}`);
-      }
-      charactersRegions.push({ name: region, xy, size });
-    };
-
-    for (const raw of lines.slice(1)) {
-      const line = raw.trim();
-      if (!line) continue;
-      const indented = raw.startsWith(' ') || raw.startsWith('\t');
-      if (!indented) {
-        if (/^(size|format|filter|repeat):/.test(line)) continue;
-        flush();
-        region = line;
-        xy = null;
-        size = null;
-        continue;
-      }
-      const xyMatch = line.match(/^xy:\s*(\d+)\s*,\s*(\d+)/);
-      if (xyMatch) xy = [Number(xyMatch[1]), Number(xyMatch[2])];
-      const sizeMatch = line.match(/^size:\s*(\d+)\s*,\s*(\d+)/);
-      if (sizeMatch) size = [Number(sizeMatch[1]), Number(sizeMatch[2])];
-    }
-    flush();
-  }
-}
-
-if (charactersRegions.length === 0) fail('Characters.atlas: tidak ada region potret/sprite');
-const charactersRegionNames = charactersRegions.map((r) => r.name);
-if (new Set(charactersRegionNames).size !== charactersRegionNames.length) {
-  fail('Characters.atlas: ada nama region ganda');
-}
-
-// file sumber tiap region Characters.atlas + ukurannya
-for (const { name, size } of charactersRegions) {
-  const source = path.join(charactersImagesDir, `${name}.png`);
-  if (!fs.existsSync(source)) {
-    fail(`Region Characters "${name}" tidak punya file sumber Images.Characters/${name}.png`);
-    continue;
-  }
-  if (!isPng(source)) {
-    fail(`Images.Characters/${name}.png: bukan berkas PNG yang valid`);
-    continue;
-  }
-  const { width, height } = pngSize(source);
-  if (width !== size[0] || height !== size[1]) {
-    fail(`Images.Characters/${name}.png: berukuran ${width}x${height}, tetapi region di Characters.atlas berukuran ${size[0]}x${size[1]}`);
-  }
-}
-
-const charactersRegionSet = new Set(charactersRegionNames);
+// gabungan semua atlas untuk ikon/sprite yang boleh berasal dari atlas mana pun
+const iconRegionSet = new Set([
+  ...gameRegionNames,
+  ...charactersRegions.map((r) => r.name),
+  ...expansionRegions.map((r) => r.name),
+]);
 
 // potret pemimpin untuk setiap peradaban
 for (const nation of nations) {
@@ -430,25 +428,15 @@ for (const unit of units) {
   if (!unit?.name) continue;
   for (const suffix of ['', '-1', '-2']) {
     const region = `TileSets/AbsoluteUnits/Units/${unit.name}${suffix}`;
-    if (!charactersRegionSet.has(region)) {
-      fail(`Units: "${unit.name}" tidak punya sprite ${region} di Characters.atlas`);
+    if (!iconRegionSet.has(region)) {
+      fail(`Units: "${unit.name}" tidak punya sprite ${region} di Characters.atlas atau Expansion.atlas`);
     }
   }
 }
 
-// semua PNG di Images.Characters/ harus PNG valid
-if (fs.existsSync(charactersImagesDir)) {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.name.toLowerCase().endsWith('.png') && !isPng(full)) {
-        fail(`${path.relative(root, full)}: bukan PNG valid`);
-      }
-    }
-  };
-  walk(charactersImagesDir);
-}
+// semua PNG di Images.Characters/ dan Images.Expansion/ harus PNG valid
+walkPngs(charactersImagesDir);
+walkPngs(expansionImagesDir);
 
 // --- cakupan ikon ---
 const sections = [
@@ -464,23 +452,37 @@ for (const [key, prefix] of sections) {
   const list = docs[`jsons/${key}.json`] ?? [];
   for (const item of list) {
     if (!item?.name) continue;
-    if (!regionSet.has(`${prefix}/${item.name}`)) {
-      fail(`${key}: "${item.name}" tidak punya ikon ${prefix}/${item.name} di game.atlas`);
+    if (!iconRegionSet.has(`${prefix}/${item.name}`)) {
+      fail(`${key}: "${item.name}" tidak punya ikon ${prefix}/${item.name} di atlas mod (game/Characters/Expansion)`);
     }
   }
 }
 
 for (const tech of techs) {
   if (!tech?.name) continue;
-  if (!regionSet.has(`TechIcons/${tech.name}`)) {
+  if (!gameRegionSet.has(`TechIcons/${tech.name}`)) {
     fail(`Techs: "${tech.name}" tidak punya ikon TechIcons/${tech.name} di game.atlas`);
   }
 }
 
 // ikon negara untuk setiap peradaban
 for (const nation of nations) {
-  if (!regionSet.has(`NationIcons/${nation.name}`)) {
+  if (!gameRegionSet.has(`NationIcons/${nation.name}`)) {
     fail(`Nations: "${nation.name}" tidak punya ikon NationIcons/${nation.name} di game.atlas`);
+  }
+}
+
+// ikon cabang dan kebijakan
+for (const branch of policyBranches) {
+  if (!branch?.name) continue;
+  if (!iconRegionSet.has(`PolicyBranchIcons/${branch.name}`)) {
+    fail(`Policies: cabang "${branch.name}" tidak punya ikon PolicyBranchIcons/${branch.name} di atlas mod`);
+  }
+  for (const policy of branch.policies ?? []) {
+    if (!policy?.name) continue;
+    if (!iconRegionSet.has(`PolicyIcons/${policy.name}`)) {
+      fail(`Policies: "${policy.name}" tidak punya ikon PolicyIcons/${policy.name} di atlas mod`);
+    }
   }
 }
 
@@ -497,27 +499,20 @@ const imagesDir = path.join(root, 'Images');
 if (!fs.existsSync(imagesDir)) {
   fail('Folder Images tidak ditemukan');
 } else {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.name.toLowerCase().endsWith('.png') && !isPng(full)) {
-        fail(`${path.relative(root, full)}: bukan PNG valid`);
-      }
-    }
-  };
-  walk(imagesDir);
+  walkPngs(imagesDir);
 }
 
 if (!fs.existsSync(path.join(root, 'preview.png'))) fail('preview.png tidak ditemukan');
 if (!fs.existsSync(path.join(root, 'screenshots', 'icons.png'))) {
   fail('screenshots/icons.png tidak ditemukan');
 }
-const charactersPreview = path.join(root, 'screenshots', 'characters.png');
-if (!fs.existsSync(charactersPreview)) {
-  fail('screenshots/characters.png tidak ditemukan');
-} else if (!isPng(charactersPreview)) {
-  fail('screenshots/characters.png: bukan PNG valid');
+for (const previewName of ['characters.png', 'expansion.png']) {
+  const preview = path.join(root, 'screenshots', previewName);
+  if (!fs.existsSync(preview)) {
+    fail(`screenshots/${previewName} tidak ditemukan`);
+  } else if (!isPng(preview)) {
+    fail(`screenshots/${previewName}: bukan PNG valid`);
+  }
 }
 
 if (errors.length) {
@@ -530,8 +525,10 @@ console.log(
   `Validasi mod berhasil: ${techs.length} teknologi, ${units.length} unit, ` +
   `${buildings.length} bangunan, ${nations.length} peradaban, ` +
   `${resources.length} sumber daya, ${improvements.length} peningkatan, ` +
-  `${promotions.length} promosi, ${victories.length} tipe kemenangan, ` +
-  `${atlasRegions.length} ikon atlas, ` +
-  `${charactersRegions.length} region karakter ` +
-  `(${nations.length} potret, ${units.length * 3} sprite unit).`
+  `${promotions.length} promosi, ${policyBranches.length} cabang kebijakan ` +
+  `(${policies.length} kebijakan), ${victories.length} tipe kemenangan, ` +
+  `${gameRegions.length} ikon game.atlas, ` +
+  `${charactersRegions.length} region Characters.atlas ` +
+  `(${nations.length} potret, ${units.length * 3} sprite unit di Characters/Expansion), ` +
+  `${expansionRegions.length} region Expansion.atlas.`
 );
