@@ -11,7 +11,7 @@ Mod fantasy untuk **Unciv**: sihir, naga, elf, kurcaci, orc, iblis, dan lima per
 
 | Info | Keterangan |
 |---|---|
-| Versi | **1.1.0** |
+| Versi | **1.2.0** — *Penjaga Elemen* |
 | Dibuat untuk | Unciv **4.22.14-patch1** |
 | Tipe | Extension mod (`isBaseRuleset: false`) |
 | Penulis | **panz-08** |
@@ -29,11 +29,21 @@ Semua ikon dibuat khusus untuk mod ini: siluet satu warna berlatar transparan, l
 
 ## Potret & sprite
 
-Potret pemimpin dan sprite unit memakai **pixel art** yang dikemas ke dalam `Characters.atlas` dan `Characters.png` dengan filter `Nearest` agar tetap tajam. Setiap peradaban punya potret pemimpin 256×256, dan ke-14 unit mod punya tiga variasi sprite: dasar, `-1` (warna *inner* peradaban), serta `-2` (warna *outer* peradaban).
+Potret pemimpin dan sprite unit memakai **pixel art** yang dikemas ke dalam dua atlas terpisah dengan filter `Nearest` agar tetap tajam: `Characters.atlas`/`Characters.png` untuk potret pemimpin dan 14 unit lama, serta `Expansion.atlas`/`Expansion.png` untuk 14 unit baru beserta ikon-ikon 1.2.0. Setiap peradaban punya potret pemimpin 256×256, dan ke-28 unit mod punya tiga variasi sprite: dasar, `-1` (warna *inner* peradaban), serta `-2` (warna *outer* peradaban).
 
 ![Potret & sprite Aetherfall](screenshots/characters.png)
 
-Sprite unit tampil otomatis pada set unit **AbsoluteUnits** (bawaan Unciv). File sumber potret ada di `Images.Characters/LeaderIcons/`, sedangkan sprite unit ada di `Images.Characters/TileSets/AbsoluteUnits/Units/`.
+Sprite unit tampil otomatis pada set unit **AbsoluteUnits** (bawaan Unciv). File sumber potret dan sprite unit lama ada di `Images.Characters/`, sedangkan sprite unit baru ada di `Images.Expansion/TileSets/AbsoluteUnits/Units/`.
+
+---
+
+## Ekspansi 1.2.0 — Penjaga Elemen
+
+Versi 1.2.0 menambahkan paket **Penjaga Elemen** tanpa mengubah objek atau aset lama: 14 unit baru, 8 promosi, 12 bangunan/keajaiban, 3 sumber daya, 3 peningkatan tile, dan cabang kebijakan **Jalan Arkanum** dengan 6 kebijakan.
+
+![Ekspansi Penjaga Elemen](screenshots/expansion.png)
+
+Semua ikon dan sprite baru berada di `Expansion.atlas`/`Expansion.png` (sumber di `Images.Expansion/`), dan atlas ini terdaftar di `Atlases.json` bersama `game` dan `Characters`.
 
 ---
 
@@ -43,13 +53,14 @@ Sprite unit tampil otomatis pada set unit **AbsoluteUnits** (bawaan Unciv). File
 |---|---:|---|
 | Peradaban | 5 | Sylvaneth, Khazadrun, Vashkar, Infernal, Arkanum |
 | Teknologi | 8 | Dua jalur sihir, rune, roh, pedang, naga, dan iblis |
-| Unit | 14 | 9 unit umum + 5 unit khas peradaban |
-| Bangunan | 8 | 6 bangunan + 1 national wonder + 1 keajaiban |
-| Sumber daya | 4 | 2 strategic, 1 bonus, 1 luxury |
-| Peningkatan tile | 4 | Tambang Mana, Tambang Mithril, Leyline, Hutan Suci |
-| Promosi | 9 | Sihir, pedang, pertahanan, naga, dan iblis |
+| Unit | 28 | 14 unit lama + 14 unit Penjaga Elemen |
+| Bangunan | 20 | 8 bangunan lama + 12 bangunan/keajaiban baru (9 keajaiban + 3 bangunan kota) |
+| Sumber daya | 7 | 3 strategic, 2 bonus, 2 luxury |
+| Peningkatan tile | 7 | 4 lama + Sumur Elemen, Menara Pengintai, Altar Leluhur |
+| Promosi | 17 | 9 promosi lama + 8 promosi baru |
+| Cabang kebijakan | 1 | **Jalan Arkanum** (6 kebijakan) |
 | Potret pemimpin | 5 | Pixel art 256×256 untuk tiap pemimpin peradaban |
-| Sprite unit | 14 | 3 variasi per unit: dasar, `-1` warna inner, `-2` warna outer |
+| Sprite unit | 28 | 3 variasi per unit: dasar, `-1` warna inner, `-2` warna outer |
 | Tipe kemenangan | 1 | **Kebangkitan Arkanum** |
 
 ---
@@ -124,6 +135,25 @@ Teknologi mod ditempatkan di kolom yang sudah ada, sehingga pohon riset tetap me
 | Legiuner Infernal | Sword | 28 | — | 160 | Steel | Khusus Infernal, kuat vs kota |
 | Arkanis Kerajaan | Archery | 16 / 24 | 2 | 150 | Jalinan Elemen | Khusus Arkanum, butuh Kristal Mana |
 
+### Unit baru 1.2.0 (Penjaga Elemen)
+
+| Unit | Tipe | Kekuatan | Jarak | Biaya | Teknologi | Catatan |
+|---|---|---:|---:|---:|---|---|
+| Penyihir Api | Archery | 11 / 17 | 2 | 150 | Jalinan Elemen | Butuh Inti Elemen, promosi Sentuhan Api, penghancur pertahanan kota |
+| Penyihir Air | Archery | 11 / 15 | 2 | 150 | Jalinan Elemen | Butuh Inti Elemen, promosi Arus Air, memulihkan barisan |
+| Penyihir Angin | Archery | 10 / 15 | 2 | 150 | Jalinan Elemen | Gerak 3, butuh Inti Elemen, promosi Langkah Angin |
+| Penyihir Tanah | Archery | 16 / 14 | 2 | 160 | Jalinan Elemen | Butuh Inti Elemen, promosi Kulit Batu |
+| Golem Rune | Sword | 32 | — | 220 | Tempa Rune | Butuh Mithril, promosi Kulit Batu, maksimal 3 per peradaban |
+| Treant Purba | Sword | 28 | — | 200 | Perjanjian Roh | Gerak ganda di hutan, +30% di hutan |
+| Griffin Kerajaan | Mounted | 30 | — | 280 | Lore Naga | Butuh Kristal Mana, gerak 5, mengabaikan biaya medan, bisa bergerak setelah menyerang, +2 penglihatan |
+| Serigala Bayangan | Mounted | 18 | — | 110 | Studi Arkanum | Gerak 4, promosi Taring Liar dan Mata Arwah |
+| Burung Api | Mounted | 26 | — | 300 | Sihir Tinggi | Butuh Inti Elemen, gerak 5, promosi Nyala Abadi, mengabaikan biaya medan, maksimal 2 |
+| Raksasa Es | Sword | 36 | — | 300 | Lore Naga | Butuh Inti Elemen, promosi Napas Beku, maksimal 2 |
+| Kura-Kura Benteng | Sword | 22 | — | 180 | Tempa Rune | Promosi Kulit Batu |
+| Laba-Laba Kristal | Mounted | 24 | — | 190 | Jalinan Elemen | Butuh Kristal Mana, gerak ganda di perbukitan |
+| Pengawal Kristal | Sword | 26 | — | 170 | Ilmu Pedang | Butuh Kristal Mana, +30% vs unit Mounted |
+| Penyihir Es | Archery | 13 / 18 | 2 | 170 | Sihir Tinggi | Butuh Inti Elemen, promosi Napas Beku |
+
 ---
 
 ## Bangunan dan keajaiban
@@ -138,6 +168,23 @@ Teknologi mod ditempatkan di kolom yang sudah ada, sehingga pohon riset tetap me
 | Sarang Naga | 280 | Lore Naga | XP unit Mounted, maksimal 3 per peradaban |
 | Gerbang Neraka | 320 | Panggilan Iblis | National wonder, XP unit Melee, Great General gratis |
 | **Menara Agung** | 600 | Sihir Tinggi | Keajaiban kemenangan: science, culture, faith, Great Scientist |
+
+### Bangunan dan keajaiban baru 1.2.0
+
+| Bangunan | Biaya | Teknologi | Efek utama |
+|---|---:|---|---|
+| **Obelisk Elemen** | 400 | Jalinan Elemen | Keajaiban: +3 science, +2 culture, unit Archery mulai dengan 15 XP di semua kota |
+| **Jantung Hutan** | 300 | Perjanjian Roh | Keajaiban: +3 faith, Treant Purba gratis, +1 faith dari tile Forest |
+| **Tungku Abadi** | 250 | Tempa Rune | Keajaiban: +3 production, Golem Rune gratis, +15% production bangunan |
+| **Akademi Bintang** | 500 | Sihir Tinggi | Keajaiban: +4 science, Great Person gratis, +25% Great Person |
+| **Arena Darah** | 400 | Ilmu Pedang | Keajaiban: +2 culture, +2 happiness, unit Melee mulai dengan 15 XP |
+| **Takhta Jurang** | 400 | Panggilan Iblis | Keajaiban: +4 culture, +15% production unit Mounted |
+| **Menara Jam Bintang** | 450 | Sihir Tinggi | Keajaiban: +3 science, +15% production bangunan |
+| **Taman Rembulan** | 300 | Perjanjian Roh | Keajaiban: +3 culture, +1 happiness di semua kota |
+| **Gerbang Kristal** | 400 | Jalinan Elemen | Keajaiban: +4 gold, +2 gold dari tile Kristal Mana |
+| Altar Elemen | 120 | Jalinan Elemen | +1 faith, +2 science, +1 science dari tile Inti Elemen di kota ini |
+| Kandang Griffin | 160 | Lore Naga | +2 production, unit Mounted mulai dengan 15 XP di kota ini |
+| Lumbung Rune | 100 | Tempa Rune | +3 food |
 
 ---
 
@@ -157,6 +204,20 @@ Peningkatan tile baru:
 - **Leyline** — science dan faith, mendapat bonus setelah Sihir Tinggi.
 - **Hutan Suci** — faith, culture, dan bonus bertahan 25% di hutan.
 
+### Sumber daya dan peningkatan baru 1.2.0
+
+| Sumber daya | Tipe | Terlihat dari | Peningkatan | Efek |
+|---|---|---|---|---|
+| Inti Elemen | Strategic | Studi Arkanum | Sumur Elemen | +1 Production, +1 Science |
+| Sutra Roh | Luxury | Sejak awal | Plantation | +2 Gold, +1 Gold dan +1 Culture dari peningkatan |
+| Rumput Naga | Bonus | Sejak awal | Plantation | +1 Food, +1 Food dari peningkatan |
+
+Peningkatan tile baru:
+
+- **Sumur Elemen** — dibuka Studi Arkanum, 6 giliran, +1 science dan +1 production, hanya untuk resource.
+- **Menara Pengintai** — dibuka Perjanjian Roh, 5 giliran, +50% bonus bertahan di daratan.
+- **Altar Leluhur** — dibuka Perjanjian Roh, 6 giliran, +2 faith dan +1 culture di daratan.
+
 ---
 
 ## Promosi
@@ -172,6 +233,34 @@ Peningkatan tile baru:
 | Darah Iblis | Sword, Mounted | Memulihkan 25 HP setelah membunuh |
 | Rune Pelindung | Sword | Unit sekitar menyembuhkan +5 HP |
 | Sayap Wyrm | Mounted | +1 movement, bisa melihat melewati penghalang |
+
+### Promosi baru 1.2.0
+
+| Promosi | Untuk | Efek |
+|---|---|---|
+| Nyala Abadi | Bawaan unit | +15 HP saat menyembuhkan |
+| Napas Beku | Bawaan unit | +20% kekuatan saat bertahan |
+| Sentuhan Api | Bawaan unit | +25% kekuatan vs kota |
+| Arus Air | Bawaan unit | Unit sekitar memulihkan +10 HP saat menyembuhkan |
+| Langkah Angin | Bawaan unit | Bisa bergerak setelah menyerang |
+| Kulit Batu | Bawaan unit | +25% kekuatan saat bertahan |
+| Taring Liar | Bawaan unit | +20% kekuatan saat menyerang |
+| Mata Arwah | Bawaan unit | +1 penglihatan |
+
+---
+
+## Kebijakan: Jalan Arkanum
+
+Cabang kebijakan **Jalan Arkanum** (era Medieval) memberi +2 Science di ibukota dan berfokus pada penyihir serta pertahanan sihir. Ikon cabang dan keenam kebijakannya berada di `Expansion.atlas`.
+
+| Kebijakan | Posisi | Efek |
+|---|---|---|
+| Ajaran Elemen | Baris 1, kolom 2 | Unit Archery mulai dengan 15 XP di semua kota |
+| Perjanjian Penjaga | Baris 1, kolom 4 | +20% production unit Mounted di semua kota |
+| Arsip Bintang | Baris 2, kolom 1 | +2 Science dari setiap Perpustakaan Arkanum (perlu Ajaran Elemen) |
+| Benteng Mantra | Baris 2, kolom 3 | +20% production keajaiban di semua kota (perlu Ajaran Elemen) |
+| Konvergensi | Baris 2, kolom 5 | +25% Great Person generation di semua kota (perlu Perjanjian Penjaga) |
+| Jalan Arkanum Complete | Penutup cabang | Great Person gratis, +1 Happiness di semua kota |
 
 ---
 
@@ -205,18 +294,21 @@ mods/
 └── Aetherfall/
     ├── jsons/
     ├── Images/
-    ├── Images.Characters/   <- potret pemimpin & sprite unit
-    ├── Atlases.json         <- ["game","Characters"]
+    ├── Images.Characters/   <- sumber potret pemimpin & sprite unit lama
+    ├── Images.Expansion/    <- sumber ikon & sprite unit baru 1.2.0
+    ├── Atlases.json         <- ["game","Characters","Expansion"]
     ├── game.atlas           <- wajib di root mod
     ├── game.png             <- wajib di root mod
     ├── Characters.atlas     <- wajib di root mod
     ├── Characters.png       <- wajib di root mod
+    ├── Expansion.atlas      <- wajib di root mod
+    ├── Expansion.png        <- wajib di root mod
     ├── preview.png
     ├── screenshots/
     └── README.md
 ```
 
-> `game.atlas`/`game.png` dan `Characters.atlas`/`Characters.png` **wajib ada di root folder mod**, sejajar dengan `jsons` dan `Images`. Kalau file-file ini masuk ke dalam `Images/`, ikon serta potret/sprite mod tidak akan muncul. Pastikan `Atlases.json` memuat `game` dan `Characters`.
+> `game.atlas`/`game.png`, `Characters.atlas`/`Characters.png`, dan `Expansion.atlas`/`Expansion.png` **wajib ada di root folder mod**, sejajar dengan `jsons` dan folder `Images*`. Kalau file-file ini masuk ke dalam folder `Images/`, ikon serta potret/sprite mod tidak akan muncul. Pastikan `Atlases.json` memuat ketiga atlas: `game`, `Characters`, dan `Expansion`.
 
 > Nama folder menentukan nama mod di daftar Unciv. Karena itu folder ini sebaiknya diberi nama **`Aetherfall`**, bukan `aetherfall-main`.
 
@@ -251,10 +343,11 @@ Buka **Mods** → **Download mod**, lalu cari `Aetherfall`. Kalau belum muncul d
 
 ## Kompatibilitas
 
-- Mod ini **extension**, bukan base ruleset. Ia menambahkan teknologi, unit, bangunan, sumber daya, dan promosi ke ruleset dasar.
+- Mod ini **extension**, bukan base ruleset. Ia menambahkan teknologi, unit, bangunan, sumber daya, peningkatan tile, promosi, dan cabang kebijakan ke ruleset dasar.
 - Aman digabung dengan mod lain yang juga extension, selama tidak ada nama objek yang sama persis.
 - Tidak mengubah aturan dasar, tidak menimpa unit/bangunan bawaan, dan tidak membutuhkan file game tambahan.
 - Teknologi baru ditempatkan di kolom yang sudah ada agar pohon riset tetap rapi.
+- Objek dan aset versi 1.1.0 tidak diubah; seluruh isi 1.2.0 ditambahkan di sampingnya.
 
 Kalau terjadi konflik nama dengan mod lain, ubah nama objek di salah satu mod atau aktifkan salah satunya saja.
 
@@ -276,18 +369,22 @@ node scripts/validate.mjs
 
 Validator memeriksa:
 
-- semua JSON valid dan bentuknya sesuai
+- semua JSON valid dan bentuknya sesuai, termasuk `Policies.json`
 - tidak ada nama ganda dalam satu kategori
-- referensi internal mod tidak putus
-- setiap objek punya ikon di `game.atlas`
-- `Atlases.json` memuat `game` dan `Characters`
-- koordinat atlas, ukuran PNG, dan file sumber konsisten
-- setiap region `Characters.atlas` punya PNG sumber di `Images.Characters/`, berada dalam batas atlas, dan ukurannya cocok
+- referensi internal mod tidak putus (termasuk prasyarat antar-kebijakan)
+- setiap objek punya ikon di atlas mod (`game`, `Characters`, atau `Expansion`)
+- cabang dan kebijakan `Jalan Arkanum` punya ikon `PolicyBranchIcons/` dan `PolicyIcons/`
+- `Atlases.json` memuat `game`, `Characters`, dan `Expansion`
+- koordinat atlas, ukuran PNG, dan file sumber konsisten untuk ketiga atlas
+- setiap region `Characters.atlas` punya PNG sumber di `Images.Characters/`, dan setiap region `Expansion.atlas` punya PNG sumber di `Images.Expansion/`, berada dalam batas atlas, dan ukurannya cocok
 - setiap `leaderName` punya potret `LeaderIcons/<leaderName>`
-- setiap unit punya sprite dasar, `-1`, dan `-2` di `TileSets/AbsoluteUnits/Units/`
-- `Characters.atlas` memakai filter `Nearest` agar pixel art tetap tajam
+- setiap unit (lama maupun baru) punya sprite dasar, `-1`, dan `-2` di `TileSets/AbsoluteUnits/Units/` pada `Characters.atlas` atau `Expansion.atlas`
+- `Characters.atlas` dan `Expansion.atlas` memakai filter `Nearest` agar pixel art tetap tajam
+- berkas `screenshots/characters.png` dan `screenshots/expansion.png` ada dan merupakan PNG valid
 
 Validasi penuh ruleset juga sudah dijalankan dengan mesin Unciv 4.22.14-patch1 dan menghasilkan **severity OK**.
+
+> **Jika sprite unit tampak kosong di peta** padahal ikon unit muncul: pastikan ketiga pasangan atlas (`game`, `Characters`, `Expansion`) ada di root folder mod dan `Atlases.json` memuat ketiganya, lalu hapus folder mod lama dan salin ulang seluruh isi rilis 1.2.0. Jangan menyalin hanya folder `jsons/`; folder `Images.Expansion/` serta berkas atlasnya juga diperlukan. Saat pertama dijalankan, Unciv akan mengemas ulang atlas dari folder sumber `Images*` bila diperlukan.
 
 ---
 
@@ -304,6 +401,7 @@ Aetherfall/
 │   ├── TileResources.json
 │   ├── TileImprovements.json
 │   ├── UnitPromotions.json
+│   ├── Policies.json
 │   └── VictoryTypes.json
 ├── Images/
 │   ├── TechIcons/
@@ -318,11 +416,23 @@ Aetherfall/
 │   ├── LeaderIcons/         <- 5 potret pemimpin (256×256)
 │   └── TileSets/
 │       └── AbsoluteUnits/
-│           └── Units/       <- 14 unit × 3 variasi sprite
+│           └── Units/       <- 14 unit lama × 3 variasi sprite
+├── Images.Expansion/        <- sumber PNG atlas Expansion (1.2.0)
+│   ├── BuildingIcons/
+│   ├── ImprovementIcons/
+│   ├── PolicyBranchIcons/
+│   ├── PolicyIcons/
+│   ├── ResourceIcons/
+│   ├── UnitIcons/
+│   ├── UnitPromotionIcons/
+│   └── TileSets/
+│       └── AbsoluteUnits/
+│           └── Units/       <- 14 unit baru × 3 variasi sprite
 ├── scripts/
 │   └── validate.mjs
 ├── screenshots/
 │   ├── characters.png       <- pratinjau potret & sprite
+│   ├── expansion.png        <- pratinjau Penjaga Elemen
 │   └── icons.png
 ├── .github/workflows/ci.yml
 ├── Atlases.json
@@ -330,6 +440,8 @@ Aetherfall/
 ├── game.png
 ├── Characters.atlas
 ├── Characters.png
+├── Expansion.atlas
+├── Expansion.png
 ├── preview.png
 ├── LICENSE
 └── README.md
