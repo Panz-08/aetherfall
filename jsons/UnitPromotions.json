@@ -135,5 +135,93 @@
         "text": "Sayap tipis di antara tulang belikat. Belum cukup untuk terbang jauh, tetapi cukup untuk melompati lembah dan melihat musuh sebelum musuh melihat kita."
       }
     ]
+  },
+  {
+    "name": "Nyala Abadi",
+    "uniques": [
+      "[+15] HP when healing"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bara yang menolak padam."
+      }
+    ]
+  },
+  {
+    "name": "Napas Beku",
+    "uniques": [
+      "[+20]% Strength <when defending>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Udara membeku di sekitarnya."
+      }
+    ]
+  },
+  {
+    "name": "Sentuhan Api",
+    "uniques": [
+      "[+25]% Strength <vs cities>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Api melelehkan gerbang."
+      }
+    ]
+  },
+  {
+    "name": "Arus Air",
+    "uniques": [
+      "All adjacent units heal [+10] HP when healing"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Air membasuh luka."
+      }
+    ]
+  },
+  {
+    "name": "Langkah Angin",
+    "uniques": [
+      "Can move after attacking"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Angin membawa pergi."
+      }
+    ]
+  },
+  {
+    "name": "Kulit Batu",
+    "uniques": [
+      "[+25]% Strength <when defending>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Diam seperti gunung."
+      }
+    ]
+  },
+  {
+    "name": "Taring Liar",
+    "uniques": [
+      "[+20]% Strength <when attacking>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Gigitan pertama paling menentukan."
+      }
+    ]
+  },
+  {
+    "name": "Mata Arwah",
+    "uniques": [
+      "[+1] Sight"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Melihat yang tersembunyi."
+      }
+    ]
   }
 ]

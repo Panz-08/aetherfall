@@ -335,5 +335,269 @@
         "text": "Penyihir istana yang mendapat gelar bukan karena darah, tetapi karena ujian. Mantra mereka rapi, disiplin, dan sering kali lebih menakutkan daripada sihir liar."
       }
     ]
+  },
+  {
+    "name": "Penyihir Api",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 11,
+    "cost": 150,
+    "requiredTech": "Jalinan Elemen",
+    "rangedStrength": 17,
+    "range": 2,
+    "attackSound": "fire",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Sentuhan Api"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Penghancur pertahanan kota."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Air",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 11,
+    "cost": 150,
+    "requiredTech": "Jalinan Elemen",
+    "rangedStrength": 15,
+    "range": 2,
+    "attackSound": "fire",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Arus Air"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pendukung yang memulihkan barisan."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Angin",
+    "unitType": "Archery",
+    "movement": 3,
+    "strength": 10,
+    "cost": 150,
+    "requiredTech": "Jalinan Elemen",
+    "rangedStrength": 15,
+    "range": 2,
+    "attackSound": "fire",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Langkah Angin"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pemukul cepat yang menyerang lalu mundur."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Tanah",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 16,
+    "cost": 160,
+    "requiredTech": "Jalinan Elemen",
+    "rangedStrength": 14,
+    "range": 2,
+    "attackSound": "fire",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Kulit Batu"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Penyihir tahan banting untuk garis depan."
+      }
+    ]
+  },
+  {
+    "name": "Golem Rune",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 32,
+    "cost": 220,
+    "requiredTech": "Tempa Rune",
+    "requiredResource": "Mithril",
+    "promotions": [
+      "Kulit Batu"
+    ],
+    "uniques": [
+      "Limited to [3] per Civilization"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Tembok berjalan, lambat tetapi keras."
+      }
+    ]
+  },
+  {
+    "name": "Treant Purba",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 28,
+    "cost": 200,
+    "requiredTech": "Perjanjian Roh",
+    "uniques": [
+      "Double movement in [Forest]",
+      "[+30]% Strength <when fighting in [Forest] tiles>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Penjaga hutan yang sangat tua."
+      }
+    ]
+  },
+  {
+    "name": "Griffin Kerajaan",
+    "unitType": "Mounted",
+    "movement": 5,
+    "strength": 30,
+    "cost": 280,
+    "requiredTech": "Lore Naga",
+    "requiredResource": "Kristal Mana",
+    "uniques": [
+      "Ignores terrain cost",
+      "Can move after attacking",
+      "[+2] Sight"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pengintai dan penyergap udara."
+      }
+    ]
+  },
+  {
+    "name": "Serigala Bayangan",
+    "unitType": "Mounted",
+    "movement": 4,
+    "strength": 18,
+    "cost": 110,
+    "requiredTech": "Studi Arkanum",
+    "promotions": [
+      "Taring Liar",
+      "Mata Arwah"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pemburu awal yang lincah."
+      }
+    ]
+  },
+  {
+    "name": "Burung Api",
+    "unitType": "Mounted",
+    "movement": 5,
+    "strength": 26,
+    "cost": 300,
+    "requiredTech": "Sihir Tinggi",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Nyala Abadi"
+    ],
+    "uniques": [
+      "Ignores terrain cost",
+      "Limited to [2] per Civilization"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Bangkit dari bara."
+      }
+    ]
+  },
+  {
+    "name": "Raksasa Es",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 36,
+    "cost": 300,
+    "requiredTech": "Lore Naga",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Napas Beku"
+    ],
+    "uniques": [
+      "Limited to [2] per Civilization"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Langkahnya membekukan tanah."
+      }
+    ]
+  },
+  {
+    "name": "Kura-Kura Benteng",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 22,
+    "cost": 180,
+    "requiredTech": "Tempa Rune",
+    "promotions": [
+      "Kulit Batu"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Benteng yang bisa berjalan."
+      }
+    ]
+  },
+  {
+    "name": "Laba-Laba Kristal",
+    "unitType": "Mounted",
+    "movement": 3,
+    "strength": 24,
+    "cost": 190,
+    "requiredTech": "Jalinan Elemen",
+    "requiredResource": "Kristal Mana",
+    "uniques": [
+      "Double movement in [Hill]"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Berburu di perbukitan."
+      }
+    ]
+  },
+  {
+    "name": "Pengawal Kristal",
+    "unitType": "Sword",
+    "movement": 2,
+    "strength": 26,
+    "cost": 170,
+    "requiredTech": "Ilmu Pedang",
+    "requiredResource": "Kristal Mana",
+    "uniques": [
+      "[+30]% Strength <vs [Mounted] units>"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Pelindung berzirah kristal."
+      }
+    ]
+  },
+  {
+    "name": "Penyihir Es",
+    "unitType": "Archery",
+    "movement": 2,
+    "strength": 13,
+    "cost": 170,
+    "requiredTech": "Sihir Tinggi",
+    "rangedStrength": 18,
+    "range": 2,
+    "attackSound": "fire",
+    "requiredResource": "Inti Elemen",
+    "promotions": [
+      "Napas Beku"
+    ],
+    "civilopediaText": [
+      {
+        "text": "Memperlambat serbuan musuh."
+      }
+    ]
   }
 ]
